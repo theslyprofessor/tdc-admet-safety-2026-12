@@ -1,0 +1,49 @@
+{
+  "run_number": 1,
+  "timestamp_utc": "2026-12-20T05:30:15+00:00",
+  "benchmark": "TDC.Pgp_Broccatelli",
+  "n_train_val": 973,
+  "n_test": 245,
+  "blend_mode": "zlogit",
+  "weights": {
+    "rf_maplight_gnn": 0.2,
+    "xgb_multi_gnn": 0.2,
+    "svc_ruzicka_fp": 0.2,
+    "svc_hybrid_lap": 0.2,
+    "ft_chemeleon_reg": 0.2
+  },
+  "cv_nested_fold_mean": 0.93921,
+  "cv_nested_fold_std": 0.01895,
+  "cv_full_fold_mean": 0.93965,
+  "official_5seed_test_auroc": [
+    0.94,
+    0.001
+  ],
+  "official_5seed_members": {
+    "rf_maplight_gnn": [
+      0.912,
+      0.002
+    ],
+    "xgb_multi_gnn": [
+      0.945,
+      0.002
+    ],
+    "svc_ruzicka_fp": [
+      0.932,
+      0.0
+    ],
+    "svc_hybrid_lap": [
+      0.935,
+      0.0
+    ],
+    "ft_chemeleon_reg": [
+      0.932,
+      0.002
+    ]
+  },
+  "planted_label_permutation_neg_ctrl": [
+    0.529,
+    0.065
+  ],
+  "elapsed_sec": 846.9
+}

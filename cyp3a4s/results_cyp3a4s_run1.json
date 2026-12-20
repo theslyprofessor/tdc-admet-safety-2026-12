@@ -1,0 +1,49 @@
+{
+  "run_number": 1,
+  "timestamp_utc": "2026-12-20T05:16:10+00:00",
+  "benchmark": "TDC.CYP3A4_Substrate_CarbonMangels",
+  "n_train_val": 535,
+  "n_test": 135,
+  "blend_mode": "zlogit",
+  "weights": {
+    "lgbm_multi_gnn": 0.2,
+    "rf_maplight_gnn": 0.2,
+    "svc_desc_lap": 0.2,
+    "ft_chemeleon_reg": 0.2,
+    "svc_hybrid_all": 0.2
+  },
+  "cv_nested_fold_mean": 0.69405,
+  "cv_nested_fold_std": 0.02746,
+  "cv_full_fold_mean": 0.69401,
+  "official_5seed_test_auroc": [
+    0.683,
+    0.002
+  ],
+  "official_5seed_members": {
+    "lgbm_multi_gnn": [
+      0.67,
+      0.009
+    ],
+    "rf_maplight_gnn": [
+      0.675,
+      0.003
+    ],
+    "svc_desc_lap": [
+      0.685,
+      0.0
+    ],
+    "ft_chemeleon_reg": [
+      0.652,
+      0.006
+    ],
+    "svc_hybrid_all": [
+      0.678,
+      0.0
+    ]
+  },
+  "planted_label_permutation_neg_ctrl": [
+    0.521,
+    0.035
+  ],
+  "elapsed_sec": 245.4
+}

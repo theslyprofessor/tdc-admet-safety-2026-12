@@ -1,0 +1,49 @@
+{
+  "run_number": 1,
+  "timestamp_utc": "2026-12-20T04:52:08+00:00",
+  "benchmark": "TDC.DILI",
+  "n_train_val": 379,
+  "n_test": 96,
+  "blend_mode": "rank",
+  "weights": {
+    "svc_hybrid_c5": 0.2,
+    "et_maplight_gnn": 0.2,
+    "svc_ruzicka_fp": 0.2,
+    "ft_chemeleon_reg": 0.2,
+    "lgbm_multi_gnn": 0.2
+  },
+  "cv_nested_fold_mean": 0.87907,
+  "cv_nested_fold_std": 0.033,
+  "cv_full_fold_mean": 0.87851,
+  "official_5seed_test_auroc": [
+    0.92,
+    0.002
+  ],
+  "official_5seed_members": {
+    "svc_hybrid_c5": [
+      0.924,
+      0.0
+    ],
+    "et_maplight_gnn": [
+      0.902,
+      0.003
+    ],
+    "svc_ruzicka_fp": [
+      0.919,
+      0.0
+    ],
+    "ft_chemeleon_reg": [
+      0.899,
+      0.006
+    ],
+    "lgbm_multi_gnn": [
+      0.916,
+      0.003
+    ]
+  },
+  "planted_label_permutation_neg_ctrl": [
+    0.477,
+    0.062
+  ],
+  "elapsed_sec": 175.4
+}
