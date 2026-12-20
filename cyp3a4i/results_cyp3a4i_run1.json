@@ -1,0 +1,82 @@
+{
+  "run_number": 1,
+  "timestamp_utc": "2026-12-20T15:17:00+00:00",
+  "benchmark": "TDC.CYP3A4_Veith",
+  "metric": "AUPRC",
+  "tdc_metric": "pr-auc",
+  "n_train_val": 9861,
+  "n_test": 2467,
+  "test_pos_rate": 0.43859,
+  "strategy": "greedy_rank",
+  "blend_mode": "rank",
+  "weights": {
+    "cb_maplight_gnn": 0.07692307692307693,
+    "cb_multi_all": 0.07692307692307693,
+    "et_maplight_gnn": 0.07692307692307693,
+    "lgbm_maplight_gnn": 0.15384615384615385,
+    "logreg_gnn_seq": 0.07692307692307693,
+    "res_mlp_all": 0.07692307692307693,
+    "svc_chemeleon": 0.07692307692307693,
+    "svc_hybrid_lap": 0.07692307692307693,
+    "svc_ruzicka_fp": 0.23076923076923078,
+    "xgb_multi_gnn": 0.07692307692307693
+  },
+  "cv_nested_fold_mean": 0.8789,
+  "cv_nested_fold_std": 0.01582,
+  "cv_full_fold_mean": 0.88038,
+  "official_5seed_test_score": [
+    0.896,
+    0.0
+  ],
+  "official_5seed_test_auprc": [
+    0.896,
+    0.0
+  ],
+  "official_5seed_members": {
+    "cb_maplight_gnn": [
+      0.885,
+      0.002
+    ],
+    "cb_multi_all": [
+      0.889,
+      0.001
+    ],
+    "et_maplight_gnn": [
+      0.874,
+      0.001
+    ],
+    "lgbm_maplight_gnn": [
+      0.886,
+      0.001
+    ],
+    "logreg_gnn_seq": [
+      0.839,
+      0.0
+    ],
+    "res_mlp_all": [
+      0.841,
+      0.003
+    ],
+    "svc_chemeleon": [
+      0.88,
+      0.0
+    ],
+    "svc_hybrid_lap": [
+      0.885,
+      0.0
+    ],
+    "svc_ruzicka_fp": [
+      0.88,
+      0.0
+    ],
+    "xgb_multi_gnn": [
+      0.887,
+      0.001
+    ]
+  },
+  "planted_label_permutation_neg_ctrl": [
+    0.436,
+    0.022
+  ],
+  "elapsed_sec": 4552.0
+}

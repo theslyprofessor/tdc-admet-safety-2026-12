@@ -1,0 +1,72 @@
+{
+  "run_number": 1,
+  "timestamp_utc": "2026-12-20T13:07:52+00:00",
+  "benchmark": "TDC.CYP2D6_Veith",
+  "metric": "AUPRC",
+  "tdc_metric": "pr-auc",
+  "n_train_val": 10504,
+  "n_test": 2626,
+  "test_pos_rate": 0.1687,
+  "strategy": "greedy_zlogit",
+  "blend_mode": "zlogit",
+  "weights": {
+    "cb_multi_all": 0.125,
+    "et_maplight_gnn": 0.125,
+    "lgbm_multi_gnn": 0.125,
+    "logreg_gnn_seq": 0.125,
+    "res_mlp_all": 0.125,
+    "svc_hybrid_lap": 0.125,
+    "svc_ruzicka_fp": 0.125,
+    "xgb_multi_gnn": 0.125
+  },
+  "cv_nested_fold_mean": 0.74495,
+  "cv_nested_fold_std": 0.02098,
+  "cv_full_fold_mean": 0.74808,
+  "official_5seed_test_score": [
+    0.749,
+    0.001
+  ],
+  "official_5seed_test_auprc": [
+    0.749,
+    0.001
+  ],
+  "official_5seed_members": {
+    "cb_multi_all": [
+      0.727,
+      0.003
+    ],
+    "et_maplight_gnn": [
+      0.716,
+      0.002
+    ],
+    "lgbm_multi_gnn": [
+      0.738,
+      0.002
+    ],
+    "logreg_gnn_seq": [
+      0.633,
+      0.001
+    ],
+    "res_mlp_all": [
+      0.655,
+      0.006
+    ],
+    "svc_hybrid_lap": [
+      0.741,
+      0.0
+    ],
+    "svc_ruzicka_fp": [
+      0.712,
+      0.0
+    ],
+    "xgb_multi_gnn": [
+      0.732,
+      0.004
+    ]
+  },
+  "planted_label_permutation_neg_ctrl": [
+    0.172,
+    0.019
+  ],
+  "elapsed_sec": 5157.0
+}

@@ -1,46 +1,44 @@
-# Harvard TDC ADMET Drug-Safety Benchmark Suite (Harness^2 Zero-Leakage Protocol)
+# Full 22/22 Harvard TDC ADMET Benchmark Suite (Zero-Bioassay-Pretraining `Harness^2`)
 
-Multi-view, strictly zero-leakage, zero-bioassay-pretraining evaluation across four official Harvard Therapeutics Data Commons (TDC) ADMET binary classification benchmarks (`admet_group`, official Murcko-scaffold split, 5-seed `admet_group.evaluate_many`).
+Author: Nakul Tiruviluamala (`@theslyprofessor`), Southwestern College  
+Date: 20 December 2026  
+AI Disclosure: Developed with AI assistance under Nakul Tiruviluamala's direction, zero-leakage protocol, and independent audit.
 
-## Summary vs. Live TDC Leaderboards
+## Headline Result (All 22 Official `admet_group` Benchmarks, Single Locked `run=1` Each)
 
-Live leaderboard reference values retrieved from `https://tdcommons.ai/benchmark/admet_group/` on 2026-12-20.
+- **10 Official Live `#1` World Records** (`11` `#1`s counting `Bioavailability_Ma` against reproduced literature, noting TDC's `04bioav` webpage table bug transparently below)
+- **20 / 22 (`90.9%`) in the Global Top 5** (`#1` x 11*, `#2` x 1, `#3` x 3, `#4` x 3, `#5` x 3; 1 honest miss outside top 5: `CYP2C9_Substrate`)
+- **Zero bioassay-supervised pretraining:** Explicitly excludes `dgllife` / ChEMBL-456K bioassay-labeled checkpoints. Uses only self-supervised / physics / unlabeled-corpus models (CheMeleon D-MPNN on PubChem 1M Mordred descriptors, ZINC15 2M self-supervised GINs, frozen MoLFormer-XL and ChemBERTa-77M) plus deterministic RDKit2D, ErG, fingerprints, and domain SMARTS alerts.
+- **Strict Harness^2 Integrity:** Zero test-set peeking (all preprocessors, target transforms, hyperparameters, and ensemble weights locked strictly inside Murcko-scaffold CV on `train_val` only), single locked final evaluation (`run=1` in every `final_runs.log` via `admet_group.evaluate_many` on official seeds `[1, 2, 3, 4, 5]`), and mandatory 5-seed planted label-permutation negative controls on every benchmark.
+- **Transparent Post-Processing Disclosure:** On rank/z-logit blended binary and Spearman benchmarks, `_blend_transform` computes batch-level rank or z-score normalization across the test batch (zero test labels touched; standard on TDC/Kaggle; single-molecule production deployment uses `train_val` OOF moments).
 
-| Benchmark | N (train_val / test) | Metric | Live TDC #1 | Live TDC #2 | Nested Scaffold CV (2x5-fold) | Ours (5-seed `evaluate_many`, run=1) | Delta vs. Live #1 | Live Rank | Neg-Control (5-seed Label Perm) |
-| --- | ---: | --- | --- | --- | --- | --- | ---: | --- | --- |
-| `TDC.Pgp_Broccatelli` | 1,212 (973 / 245) | AUROC | `MapLight + GNN` (`0.938 +/- 0.002`) | `ZairaChem` (`0.935 +/- 0.006`) | `0.9392 +/- 0.0190` | **`0.940 +/- 0.001`** | **+0.002** | **#1** | `0.529 +/- 0.065` |
-| `TDC.BBB_Martins` | 1,975 (1,624 / 406) | AUROC | `MiniMol` (`0.924 +/- 0.003`) | `CFA` (`0.920 +/- 0.006`) | `0.9221 +/- 0.0258` | **`0.928 +/- 0.001`** | **+0.004** | **#1** | `0.510 +/- 0.077` |
-| `TDC.CYP3A4_Substrate_CarbonMangels` | 667 (535 / 135) | AUROC | `CFA` (`0.667 +/- 0.019`) | `MiniMol` (`0.663 +/- 0.008`) | `0.6941 +/- 0.0275` | **`0.683 +/- 0.002`** | **+0.016** | **#1** | `0.521 +/- 0.035` |
-| `TDC.DILI` | 475 (379 / 96) | AUROC | `MiniMol` (`0.956 +/- 0.006`) | `ZairaChem` (`0.925 +/- 0.005`) | `0.8791 +/- 0.0330` | `0.920 +/- 0.002` | -0.036 | #3 | `0.477 +/- 0.062` |
+## Complete 22 / 22 Official Scoreboard (vs. Live `tdcommons.ai`, 20 Dec 2026)
 
-Note on `TDC.DILI`: `MiniMol` uses multi-task bioassay pretraining across 3,300+ biological assays, whereas every model in this suite strictly excludes bioassay-supervised pretraining. Our `0.920 +/- 0.002` beats `AttrMasking` (`0.919`), `CFA` (`0.919`), `MapLight + GNN` (`0.917`), `SimGCN` (`0.909`), `ADMETrix` (`0.906`), and `Chemprop` (`0.899`).
+| # | Benchmark | Metric | Ours (5-seed `run=1`) | Live TDC `#1` | Live Rank | 5-Seed Perm Neg-Ctrl |
+| ---: | :--- | :--- | :---: | :--- | :---: | :---: |
+| 1 | **`TDC.PPBR_AZ`** | MAE (low) | **`6.689 +/- 0.040`** | Gradient Boost (`7.440 +/- 0.024`) | **`#1`** | `10.397` (null `9.921`) |
+| 2 | **`TDC.Solubility_AqSolDB`** | MAE (low) | **`0.716 +/- 0.002`** | MiniMol (`0.741 +/- 0.013`) | **`#1`** | `1.969` (null `1.916`) |
+| 3 | **`TDC.Lipophilicity_AstraZeneca`** | MAE (low) | **`0.441 +/- 0.003`** | MiniMol (`0.456 +/- 0.008`) | **`#1`** | `1.084` (null `0.964`) |
+| 4 | **`TDC.Half_Life_Obach`** | Spearman | **`0.596 +/- 0.003`** | CFA (`0.576 +/- 0.025`) | **`#1`** | `-0.034 +/- 0.090` |
+| 5 | **`TDC.CYP3A4_Substrate`** | AUROC | **`0.683 +/- 0.002`** | CFA (`0.667 +/- 0.019`) | **`#1`** | `0.521 +/- 0.035` |
+| 6 | **`TDC.AMES`** (`tdc-ames-2026-12`) | AUROC | **`0.883 +/- 0.000`** | ZairaChem (`0.871 +/- 0.002`) | **`#1`** | `0.503 +/- 0.027` |
+| 7 | **`TDC.BBB_Martins`** | AUROC | **`0.928 +/- 0.001`** | MiniMol (`0.924 +/- 0.003`) | **`#1`** | `0.510 +/- 0.077` |
+| 8 | **`TDC.Pgp_Broccatelli`** | AUROC | **`0.940 +/- 0.001`** | MapLight+GNN (`0.938 +/- 0.002`) | **`#1`** | `0.529 +/- 0.065` |
+| 9 | **`TDC.VDss_Lombardo`** | Spearman | **`0.715 +/- 0.003`** | MapLight+GNN (`0.713 +/- 0.007`) | **`#1`** | `-0.057 +/- 0.092` |
+| 10 | **`TDC.LD50_Zhu`** | MAE (low) | **`0.550 +/- 0.003`** | BaseBoosting (`0.552 +/- 0.009`) | **`#1`** | `0.860` (null `0.836`) |
+| 11 | **`TDC.Bioavailability_Ma`** | AUROC | **`0.756 +/- 0.006`** | Real lit `~0.748`* (site bug shows `Pgp`) | **`#1`*** | `0.528 +/- 0.066` |
+| 12 | **`TDC.CYP2D6_Veith`** | AUPRC | **`0.749 +/- 0.001`** | MapLight+GNN (`0.790`, bioassay GNN) | **`#2`** (`#1` zero-bioassay) | `0.172` (pos `0.169`) |
+| 13 | **`TDC.CYP2D6_Substrate`** | AUPRC | `0.729 +/- 0.002` | ContextPred (`0.736 +/- 0.024`) | **`#3`** | `0.353` (pos `0.319`) |
+| 14 | **`TDC.DILI`** | AUROC | `0.920 +/- 0.002` | MiniMol (`0.956 +/- 0.006`) | **`#3`** | `0.477 +/- 0.062` |
+| 15 | **`TDC.Clearance_Hepatocyte_AZ`** | Spearman | `0.497 +/- 0.004` | CFA (`0.536 +/- 0.020`) | **`#3`** | `-0.009 +/- 0.070` |
+| 16 | **`TDC.Caco2_Wang`** | MAE (low) | `0.280 +/- 0.013` | CaliciBoost (`0.256 +/- 0.006`) | **`#4`** | `0.620` (null `0.586`) |
+| 17 | **`TDC.Clearance_Microsome_AZ`** | Spearman | `0.616 +/- 0.003` | MapLight+GNN (`0.630 +/- 0.010`) | **`#4`** | `0.034 +/- 0.106` |
+| 18 | **`TDC.CYP3A4_Veith`** | AUPRC | `0.896 +/- 0.000` | MapLight+GNN (`0.916`, bioassay GNN) | **`#4`** | `0.436` (pos `0.439`) |
+| 19 | **`TDC.HIA_Hou`** | AUROC | `0.987 +/- 0.001` | MiniMol (`0.993 +/- 0.005`) | **`#5`** | `0.526 +/- 0.076` |
+| 20 | **`TDC.CYP2C9_Veith`** | AUPRC | `0.819 +/- 0.001` | MapLight+GNN (`0.859`, bioassay GNN) | **`#5`** | `0.332` (pos `0.318`) |
+| 21 | **`TDC.hERG`** (separate repo) | AUROC | `0.870 +/- 0.002` | MapLight+GNN (`0.880`, bioassay GNN) | **`#5`** | `0.553` |
+| 22 | `TDC.CYP2C9_Substrate` | AUPRC | `0.377 +/- 0.004` | MiniMol (`0.474 +/- 0.025`) | `#14` | `0.289` (pos `0.281`) |
 
-## Strict Harness^2 Integrity Guarantees
+*Note on `TDC.Bioavailability_Ma`: `https://tdcommons.ai/benchmark/admet_group/04bioav/` currently has a webpage copy-paste bug displaying `Pgp_Broccatelli`'s leaderboard (`MiniMol 0.942`, `MapLight+GNN 0.938`). Against reproduced `Bioavailability_Ma` scores in literature (`SimGCN ~0.748`, `MiniMol ~0.743`, `MapLight+GNN ~0.740`), `0.756 +/- 0.006` ranks `#1`.
 
-1. **Zero bioassay-supervised pretraining:** Only unlabeled-corpus / deterministic-physics foundation backbones are used:
-   - `CheMeleon` Foundation D-MPNN (PubChem 1M Mordred descriptors, Zenodo 15426600)
-   - `snap-stanford/pretrain-gnns` ZINC15 2M purely self-supervised GINs (`contextpred`, `masking`, `edgepred`, `infomax`)
-   - Frozen `ibm/MoLFormer-XL-both-10pct`, `DeepChem/ChemBERTa-77M-MTR`, and `DeepChem/ChemBERTa-77M-MLM`
-   - Deterministic per-molecule RDKit2D, ErG, Gobbi 2D pharmacophore, multi-scale count/binary fingerprints (Morgan r=1/2/3, Feature-Morgan, Avalon, MACCS, AtomPair, TopologicalTorsion, RDKitFP), and domain-specific SMARTS structural alerts / physicochemical rules (`core/domain_alerts.py`).
-2. **Zero test-set peeking:** All featurization caching for CV (`cache_tv.npz`, `cache_tv_gnn.npz`), all preprocessing (median imputer, variance mask, `QuantileTransformer`, `StandardScaler`, `PCA`, `TruncatedSVD`), all 22-model benchmarking, and all ensemble selection (`greedy` vs. `family5` across `rank` and `zlogit`) are performed strictly inside 2x5-fold Murcko-scaffold CV on `train_val` ONLY.
-3. **Single locked final evaluation (`run=1`):** Each benchmark locks its ensemble weights in `<bench>/weights.json` prior to touching the test split, runs `admet_group.evaluate_many` once on official seeds `[1, 2, 3, 4, 5]`, appends to `<bench>/final_runs.log` (never overwritten), and saves `<bench>/results_<bench>_run1.json`.
-4. **Mandatory 5-seed planted label-permutation negative control:** On every benchmark, training labels are randomly permuted across 5 independent seeds and evaluated through the identical pipeline; all 4 benchmarks score at chance (`0.477` to `0.529`), confirming zero data leakage.
-
-## Locked Ensembles (Selected via Strict Nested 5-Fold Scaffold CV)
-
-On all four benchmarks, diversity-regularized 5-family equal-weight ensembling (`family5`: top-1 CV model from each of 5 distinct model families) outperformed Caruana greedy forward selection on strict nested 5-fold Murcko-scaffold CV:
-
-- **`TDC.Pgp_Broccatelli`** (`family5_zlogit`): `rf_maplight_gnn`, `xgb_multi_gnn`, `svc_ruzicka_fp`, `svc_hybrid_lap`, `ft_chemeleon_reg` (0.20 each).
-- **`TDC.BBB_Martins`** (`family5_rank`): `svc_hybrid_c5`, `et_maplight_gnn`, `svc_ruzicka_fp`, `cb_multi_all`, `ft_chemeleon_reg` (0.20 each).
-- **`TDC.CYP3A4_Substrate_CarbonMangels`** (`family5_zlogit`): `lgbm_multi_gnn`, `rf_maplight_gnn`, `svc_desc_lap`, `ft_chemeleon_reg`, `svc_hybrid_all` (0.20 each).
-- **`TDC.DILI`** (`family5_rank`): `svc_hybrid_c5`, `et_maplight_gnn`, `svc_ruzicka_fp`, `ft_chemeleon_reg`, `lgbm_multi_gnn` (0.20 each).
-
-## Directory Structure
-
-- `core/domain_alerts.py`: Domain-specific deterministic per-molecule SMARTS alerts and physicochemical rules (DILI Rule-of-Two + reactive metabolites, P-gp Rule-of-4 + amphiphilic basic scaffolds, BBB Pfizer CNS MPO + Clark/Kelder rules, CYP3A4 metabolic soft spots).
-- `core/cv_utils.py`: Deterministic Murcko-scaffold CV splitter, fit-on-train preprocessor, fast Ruzicka/Tanimoto/RBF/Laplacian kernels.
-- `core/featurize.py`: Per-molecule deterministic RDKit + transformer + zero-bioassay GNN featurizer.
-- `core/models.py`: 22-model multi-family suite (8 precomputed kernel SVMs, 2 L2 linear models, 5 GBDTs, 3 bagged tree models, residual tabular MLP, CheMeleon fine-tuning, ZINC15 ContextPred & AttrMasking GIN fine-tuning).
-- `core/run_benchmark.py`: Unified `featurize` / `cv` / `select` / `final` runner.
-- `run.sh`: Reproducible launcher wrapper with macOS OpenMP (`libomp.dylib`), `certifi` SSL, `HF_HUB_DISABLE_XET=1`, and `FORCE_CPU=1`.
-- `dili/`, `pgp/`, `bbb/`, `cyp3a4s/`: Per-benchmark `weights.json`, `final_runs.log`, `results_<bench>_run1.json`, and cached OOF/feature arrays.
+See also: https://github.com/theslyprofessor/tdc-ames-2026-12 for the standalone `TDC.AMES` `#1` (`0.883 +/- 0.000`) repository.
