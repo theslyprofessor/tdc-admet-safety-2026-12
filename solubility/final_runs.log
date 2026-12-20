@@ -1,0 +1,1 @@
+run=1 ts=2026-12-20T12:17:36+00:00 metric=mae transform=raw blend=mean test_mae=0.71600+/-0.00200 exact=0.71650+/-0.00169 neg_ctrl=1.96900+/-0.05100 null_const_mae=1.91635

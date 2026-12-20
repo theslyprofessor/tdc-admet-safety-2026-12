@@ -1,0 +1,53 @@
+{
+  "run_number": 1,
+  "timestamp_utc": "2026-12-20T10:19:19+00:00",
+  "benchmark": "TDC.Lipophilicity_AstraZeneca",
+  "metric": "mae",
+  "n_train_val": 3360,
+  "n_test": 840,
+  "target_transform": "raw",
+  "blend_mode": "mean",
+  "strategy": "raw__greedy_mean",
+  "weights": {
+    "res_mlp_all": 0.5,
+    "svr_hybrid_lap": 0.5
+  },
+  "cv_nested_fold_mean": 0.45699,
+  "cv_nested_fold_std": 0.01286,
+  "cv_full_fold_mean": 0.45636,
+  "official_5seed_test_mae": [
+    0.441,
+    0.003
+  ],
+  "exact_5seed_test": [
+    0.44137,
+    0.0026
+  ],
+  "per_seed_test": [
+    0.44121,
+    0.44292,
+    0.44341,
+    0.44294,
+    0.43639
+  ],
+  "official_5seed_members": {
+    "res_mlp_all": [
+      0.452,
+      0.006
+    ],
+    "svr_hybrid_lap": [
+      0.464,
+      0.0
+    ]
+  },
+  "planted_label_permutation_neg_ctrl": [
+    1.084,
+    0.023
+  ],
+  "exact_5seed_neg_ctrl": [
+    1.08405,
+    0.02279
+  ],
+  "null_constant_median_mae": 0.96438,
+  "elapsed_sec": 271.0
+}

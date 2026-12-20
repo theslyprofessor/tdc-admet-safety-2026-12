@@ -203,6 +203,66 @@ _CYP3A4S_SMARTS_RAW: List[Tuple[str, str]] = [
     ("nitro", "[$([NX3](=O)=O),$([NX3+](=O)[O-])]"),
 ]
 
+# ---------------------------------------------------------------------------
+# 5. General ADMET Regression SMARTS (permeability, solubility, PPBR, PK, LD50)
+# ---------------------------------------------------------------------------
+_ADMET_REG_SMARTS_RAW: List[Tuple[str, str]] = [
+    # Ionizable acids & bases (critical for LogD/PPBR/VDss/Caco2/Solubility)
+    ("carboxylic_acid", "[CX3](=O)[OX2H1,O-]"),
+    ("sulfonic_acid", "[SX4](=O)(=O)[OX2H1,O-]"),
+    ("phosphonic_acid", "[PX4](=O)([OX2H1,O-])[OX2H1,O-]"),
+    ("tetrazole", "c1nnn[nH]1"),
+    ("acyl_sulfonamide", "[CX3](=O)[NX3H1][SX4](=O)(=O)"),
+    ("phenol", "c[OX2H1]"),
+    ("basic_tertiary_amine", "[NX3;H0;!$(NC=O);!$(NS=O);!$(Nc)]([CX4])([CX4])[CX4]"),
+    ("basic_secondary_amine", "[NX3;H1;!$(NC=O);!$(NS=O);!$(Nc)]([CX4])[CX4]"),
+    ("basic_primary_amine", "[NX3;H2;!$(NC=O);!$(NS=O);!$(Nc)][CX4]"),
+    ("guanidine_amidine", "[NX3][CX3](=[NX2])[NX3,#6]"),
+    ("quaternary_n", "[NX4+]"),
+    ("pyridine", "c1ccncc1"),
+    ("imidazole", "c1c[nH]cn1"),
+    ("piperazine", "C1CNCCN1"),
+    ("piperidine", "C1CCNCC1"),
+    ("morpholine", "C1COCCN1"),
+    # H-bonding / polarity / solubility motifs
+    ("aliphatic_oh", "[CX4][OX2H1]"),
+    ("primary_amide", "[CX3](=O)[NX3H2]"),
+    ("secondary_amide", "[CX3](=O)[NX3H1][#6]"),
+    ("tertiary_amide", "[CX3](=O)[NX3H0]([#6])[#6]"),
+    ("urea", "[NX3]C(=O)[NX3]"),
+    ("carbamate", "[NX3]C(=O)O[#6]"),
+    ("sulfonamide", "[SX4](=O)(=O)[NX3]"),
+    ("sulfone", "[SX4](=O)(=O)([#6])[#6]"),
+    ("sulfoxide", "[SX3](=O)([#6])[#6]"),
+    ("ester", "[#6]C(=O)O[#6]"),
+    ("nitrile", "[CX2]#[NX1]"),
+    ("nitro", "[$([NX3](=O)=O),$([NX3+](=O)[O-])]"),
+    # Metabolic soft spots (Clearance / Half-Life)
+    ("n_methyl", "[NX3][CH3]"),
+    ("o_methyl", "[OX2][CH3]"),
+    ("benzylic_ch", "c[CH2,CH3]"),
+    ("allylic_ch", "[CX3]=[CX3][CH2,CH3]"),
+    ("tert_butyl", "[CX4]([CH3])([CH3])[CH3]"),
+    ("thioether", "[#6][SX2][#6]"),
+    ("furan", "c1ccoc1"),
+    ("thiophene", "c1ccsc1"),
+    ("indole", "c1ccc2[nH]ccc2c1"),
+    ("methylenedioxyphenyl", "c1ccc2OCOc2c1"),
+    # Lipophilicity / halogenation / toxicity (LD50 / LogP / PPBR)
+    ("aryl_fluoride", "cF"),
+    ("aryl_chloride", "cCl"),
+    ("aryl_bromide_iodide", "c[Br,I]"),
+    ("trifluoromethyl", "[CX4](F)(F)F"),
+    ("alkyl_halide", "[CX4][Cl,Br,I]"),
+    ("organophosphate", "[PX4](=[OX1,SX1])([OX2,SX2])([OX2,SX2])"),
+    ("michael_acceptor", "[#6]=[#6]-[C,S,N](=[O,S])"),
+    ("epoxide_aziridine", "[O,N]1CC1"),
+    ("hydrazine", "[NX3][NX3]"),
+    ("aniline", "[c][NX3;H2,H1;!$(NC=O)]"),
+    ("biphenyl", "c1ccccc1-c2ccccc2"),
+    ("steroid_core", "C1CCC2C(C1)CCC3C2CCC4CCCCC34"),
+]
+
 
 def _compile(raw: List[Tuple[str, str]]) -> List[Tuple[str, Chem.Mol]]:
     out = []
@@ -218,6 +278,249 @@ _COMPILED: Dict[str, List[Tuple[str, Chem.Mol]]] = {
     "pgp": _compile(_PGP_SMARTS_RAW),
     "bbb": _compile(_BBB_SMARTS_RAW),
     "cyp3a4s": _compile(_CYP3A4S_SMARTS_RAW),
+    "admet_reg": _compile(_ADMET_REG_SMARTS_RAW),
+    "hia": _compile([
+        ("carboxylic_acid", "[CX3](=O)[OX2H1,O-]"),
+        ("sulfonic_acid", "[SX4](=O)(=O)[OX2H1,O-]"),
+        ("phosphoric_acid", "[PX4](=O)([OX2H1,O-])"),
+        ("quaternary_n", "[NX4+]"),
+        ("guanidine", "[NX3]C(=[NX2])[NX3]"),
+        ("amidine", "[#6]C(=[NX2])[NX3]"),
+        ("sugar_pyranose", "[C]1[O][C]([C][O])[C]([O])[C]([O])[C]1"),
+        ("polyol_vicinal", "[CX4]([OH])[CX4]([OH])"),
+        ("peptide_bond", "[NX3;H1]C(=O)[CH1]([NX3])"),
+        ("beta_lactam", "O=C1CCN1"),
+        ("aminoglycoside_like", "[OX2H][CX4][CX4]([NX3])[CX4][OX2H]"),
+        ("bisphosphonate", "[PX4](=O)([OX2H,O-])([OX2H,O-])[CX4][PX4](=O)"),
+        ("basic_tertiary_amine", "[NX3;H0;!$(NC=O);!$(NS=O);!$(Nc)]([CX4])([CX4])[CX4]"),
+        ("basic_secondary_amine", "[NX3;H1;!$(NC=O);!$(NS=O);!$(Nc)]([CX4])[CX4]"),
+        ("basic_primary_amine", "[NX3;H2;!$(NC=O);!$(NS=O);!$(Nc)][CX4]"),
+        ("piperazine", "C1CNCCN1"),
+        ("piperidine", "C1CCNCC1"),
+        ("pyridine", "c1ccncc1"),
+        ("ester", "[#6]C(=O)O[#6]"),
+        ("amide", "[#6]C(=O)[NX3]"),
+        ("urea", "[NX3]C(=O)[NX3]"),
+        ("carbamate", "[NX3]C(=O)O[#6]"),
+        ("sulfonamide", "[SX4](=O)(=O)[NX3]"),
+        ("phenol", "c[OH]"),
+        ("aliphatic_oh", "[CX4][OH]"),
+        ("ether", "[#6]O[#6]"),
+        ("aryl_halogen", "c[F,Cl,Br,I]"),
+        ("trifluoromethyl", "[CX4](F)(F)F"),
+        ("nitro", "[$([NX3](=O)=O),$([NX3+](=O)[O-])]"),
+        ("steroid", "C1CCC2C(C1)CCC3C2CCC4CCCCC34"),
+        ("macrocycle", "[r12,r13,r14,r15,r16,r17,r18,r19,r20]"),
+    ]),
+    "bioav": _compile([
+        ("carboxylic_acid", "[CX3](=O)[OX2H1,O-]"),
+        ("sulfonic_acid", "[SX4](=O)(=O)[OX2H1,O-]"),
+        ("phosphoric_acid", "[PX4](=O)([OX2H1,O-])"),
+        ("quaternary_n", "[NX4+]"),
+        ("guanidine", "[NX3]C(=[NX2])[NX3]"),
+        ("amidine", "[#6]C(=[NX2])[NX3]"),
+        ("sugar_pyranose", "[C]1[O][C]([C][O])[C]([O])[C]([O])[C]1"),
+        ("polyol_vicinal", "[CX4]([OH])[CX4]([OH])"),
+        ("peptide_bond", "[NX3;H1]C(=O)[CH1]([NX3])"),
+        ("catechol", "c1ccc(O)c(O)c1"),
+        ("phenol", "c[OH]"),
+        ("aliphatic_oh", "[CX4][OH]"),
+        ("ester", "[#6]C(=O)O[#6]"),
+        ("prodrug_carbonate", "[#6]OC(=O)O[#6]"),
+        ("amide", "[#6]C(=O)[NX3]"),
+        ("urea", "[NX3]C(=O)[NX3]"),
+        ("carbamate", "[NX3]C(=O)O[#6]"),
+        ("sulfonamide", "[SX4](=O)(=O)[NX3]"),
+        ("basic_tertiary_amine", "[NX3;H0;!$(NC=O);!$(NS=O);!$(Nc)]([CX4])([CX4])[CX4]"),
+        ("basic_secondary_amine", "[NX3;H1;!$(NC=O);!$(NS=O);!$(Nc)]([CX4])[CX4]"),
+        ("basic_primary_amine", "[NX3;H2;!$(NC=O);!$(NS=O);!$(Nc)][CX4]"),
+        ("n_methyl_amine", "[NX3;!$(NC=O);!$(NS=O)][CH3]"),
+        ("o_methyl_aryl", "cO[CH3]"),
+        ("benzylic_ch", "c[CH3,CH2,CH1]"),
+        ("piperazine", "C1CNCCN1"),
+        ("piperidine", "C1CCNCC1"),
+        ("pyridine", "c1ccncc1"),
+        ("imidazole", "c1c[nH]cn1"),
+        ("triazole", "c1nnc[nH]1"),
+        ("aryl_halogen", "c[F,Cl,Br,I]"),
+        ("trifluoromethyl", "[CX4](F)(F)F"),
+        ("nitro", "[$([NX3](=O)=O),$([NX3+](=O)[O-])]"),
+        ("steroid", "C1CCC2C(C1)CCC3C2CCC4CCCCC34"),
+        ("macrocycle", "[r12,r13,r14,r15,r16,r17,r18,r19,r20]"),
+    ]),
+    "cyp2c9s": _compile([
+        ("carboxylic_acid", "[CX3](=O)[OX2H1,O-]"),
+        ("aryl_acetic_acid", "c[CH2,CH1]C(=O)[OH,O-]"),
+        ("aryl_propionic_acid", "c[CH1]([CH3])C(=O)[OH,O-]"),
+        ("benzoic_acid", "cC(=O)[OH,O-]"),
+        ("sulfonamide", "[SX4](=O)(=O)[NX3]"),
+        ("sulfonylurea", "[SX4](=O)(=O)[NH]C(=O)[NH]"),
+        ("tetrazole", "c1nnn[nH]1"),
+        ("coumarin", "O=c1ccc2ccccc2o1"),
+        ("hydantoin", "O=C1NC(=O)CN1"),
+        ("barbiturate", "O=C1NC(=O)NC(=O)C1"),
+        ("enolic_acid_oxicam", "O=C([#6])[#6]=[#6]([OH])"),
+        ("phenol", "c[OH]"),
+        ("benzylic_ch", "c[CH3,CH2,CH1]"),
+        ("o_methyl_aryl", "cO[CH3]"),
+        ("n_methyl_amine", "[NX3;!$(NC=O);!$(NS=O)][CH3]"),
+        ("s_oxidation_thioether", "[#6][SX2][#6]"),
+        ("biphenyl", "c1ccccc1-c2ccccc2"),
+        ("diphenyl_ether", "c1ccccc1Oc2ccccc2"),
+        ("diphenyl_amine", "c1ccccc1[NH]c2ccccc2"),
+        ("aryl_chloride", "cCl"),
+        ("aryl_fluorine", "cF"),
+        ("trifluoromethyl", "[CX4](F)(F)F"),
+        ("indole", "c1ccc2[nH]ccc2c1"),
+        ("imidazole", "c1c[nH]cn1"),
+        ("triazole", "c1nnc[nH]1"),
+        ("pyridine", "c1ccncc1"),
+        ("pyrimidine", "c1cncnc1"),
+        ("amide", "[#6]C(=O)[NX3]"),
+        ("ester", "[#6]C(=O)O[#6]"),
+        ("urea", "[NX3]C(=O)[NX3]"),
+        ("basic_amine", "[NX3;H0,H1,H2;!$(NC=O);!$(NS=O);!$(Nc)][CX4]"),
+        ("quaternary_n", "[NX4+]"),
+        ("nitro", "[$([NX3](=O)=O),$([NX3+](=O)[O-])]"),
+    ]),
+    "cyp2d6s": _compile([
+        ("basic_tertiary_amine", "[NX3;H0;!$(NC=O);!$(NS=O);!$(Nc)]([CX4])([CX4])[CX4]"),
+        ("basic_secondary_amine", "[NX3;H1;!$(NC=O);!$(NS=O);!$(Nc)]([CX4])[CX4]"),
+        ("basic_primary_amine", "[NX3;H2;!$(NC=O);!$(NS=O);!$(Nc)][CX4]"),
+        ("phenethylamine", "c1ccccc1CC[NX3]"),
+        ("aryloxypropanolamine", "cO[CH2][CH]([OH])[CH2][NX3]"),
+        ("benzylamine", "c[CH2][NX3]"),
+        ("piperazine", "C1CNCCN1"),
+        ("piperidine", "C1CCNCC1"),
+        ("pyrrolidine", "C1CCNC1"),
+        ("morpholine", "C1COCCN1"),
+        ("tricyclic", "c1ccc2c(c1)[#6,#7,#8,#16]c3ccccc3[#6,#7,#8,#16]2"),
+        ("indole", "c1ccc2[nH]ccc2c1"),
+        ("o_methyl_aryl", "cO[CH3]"),
+        ("o_alkyl_aryl", "cO[CX4]"),
+        ("n_methyl_amine", "[NX3;!$(NC=O);!$(NS=O)][CH3]"),
+        ("benzylic_ch", "c[CH3,CH2,CH1]"),
+        ("s_oxidation_thioether", "[#6][SX2][#6]"),
+        ("aryl_ether", "cO[#6]"),
+        ("phenol", "c[OH]"),
+        ("aliphatic_oh", "[CX4][OH]"),
+        ("aryl_halogen", "c[F,Cl,Br,I]"),
+        ("trifluoromethyl", "[CX4](F)(F)F"),
+        ("pyridine", "c1ccncc1"),
+        ("imidazole", "c1c[nH]cn1"),
+        ("amide", "[#6]C(=O)[NX3]"),
+        ("ester", "[#6]C(=O)O[#6]"),
+        ("urea", "[NX3]C(=O)[NX3]"),
+        ("sulfonamide", "[SX4](=O)(=O)[NX3]"),
+        ("carboxylic_acid", "[CX3](=O)[OX2H1,O-]"),
+        ("methylenedioxyphenyl", "c1ccc2OCOc2c1"),
+        ("quaternary_n", "[NX4+]"),
+        ("nitro", "[$([NX3](=O)=O),$([NX3+](=O)[O-])]"),
+    ]),
+    "cyp2c9i": _compile([
+        ("imidazole", "c1c[nH,n]cn1"),
+        ("triazole", "c1nnc[nH,n]1"),
+        ("pyridine", "c1ccncc1"),
+        ("pyrimidine", "c1cncnc1"),
+        ("pyrazole", "c1cc[nH,n]n1"),
+        ("thiazole", "c1cscn1"),
+        ("benzimidazole", "c1ccc2[nH,n]cnc2c1"),
+        ("furan", "c1ccoc1"),
+        ("thiophene", "c1ccsc1"),
+        ("methylenedioxyphenyl", "c1ccc2OCOc2c1"),
+        ("carboxylic_acid", "[CX3](=O)[OX2H1,O-]"),
+        ("sulfonamide", "[SX4](=O)(=O)[NX3]"),
+        ("tetrazole", "c1nnn[nH]1"),
+        ("coumarin", "O=c1ccc2ccccc2o1"),
+        ("flavone_chromone", "O=c1ccoc2ccccc12"),
+        ("biphenyl", "c1ccccc1-c2ccccc2"),
+        ("diphenyl_ether", "c1ccccc1Oc2ccccc2"),
+        ("aryl_chloride", "cCl"),
+        ("aryl_bromide_iodide", "c[Br,I]"),
+        ("aryl_fluorine", "cF"),
+        ("trifluoromethyl", "[CX4](F)(F)F"),
+        ("nitro_arom", "c[$([NX3](=O)=O),$([NX3+](=O)[O-])]"),
+        ("phenol", "c[OH]"),
+        ("o_methyl_aryl", "cO[CH3]"),
+        ("amide", "[#6]C(=O)[NX3]"),
+        ("urea", "[NX3]C(=O)[NX3]"),
+        ("thiourea_thioamide", "[NX3][CX3](=[SX1])[NX3,#6]"),
+        ("ester", "[#6]C(=O)O[#6]"),
+        ("alkyne", "[CX2]#[CX2,CH1]"),
+        ("nitrile", "[CX2]#[NX1]"),
+        ("indole", "c1ccc2[nH]ccc2c1"),
+        ("basic_amine", "[NX3;H0,H1,H2;!$(NC=O);!$(NS=O);!$(Nc)][CX4]"),
+    ]),
+    "cyp2d6i": _compile([
+        ("basic_tertiary_amine", "[NX3;H0;!$(NC=O);!$(NS=O);!$(Nc)]([CX4])([CX4])[CX4]"),
+        ("basic_secondary_amine", "[NX3;H1;!$(NC=O);!$(NS=O);!$(Nc)]([CX4])[CX4]"),
+        ("basic_primary_amine", "[NX3;H2;!$(NC=O);!$(NS=O);!$(Nc)][CX4]"),
+        ("piperazine", "C1CNCCN1"),
+        ("piperidine", "C1CCNCC1"),
+        ("pyrrolidine", "C1CCNC1"),
+        ("morpholine", "C1COCCN1"),
+        ("phenethylamine", "c1ccccc1CC[NX3]"),
+        ("aryloxypropanolamine", "cO[CH2][CH]([OH])[CH2][NX3]"),
+        ("imidazole", "c1c[nH,n]cn1"),
+        ("triazole", "c1nnc[nH,n]1"),
+        ("pyridine", "c1ccncc1"),
+        ("quinoline_isoquinoline", "c1ccc2ncccc2c1"),
+        ("benzimidazole", "c1ccc2[nH,n]cnc2c1"),
+        ("indole", "c1ccc2[nH]ccc2c1"),
+        ("tricyclic", "c1ccc2c(c1)[#6,#7,#8,#16]c3ccccc3[#6,#7,#8,#16]2"),
+        ("methylenedioxyphenyl", "c1ccc2OCOc2c1"),
+        ("furan", "c1ccoc1"),
+        ("thiophene", "c1ccsc1"),
+        ("o_methyl_aryl", "cO[CH3]"),
+        ("aryl_ether", "cO[#6]"),
+        ("aryl_halogen", "c[F,Cl,Br,I]"),
+        ("trifluoromethyl", "[CX4](F)(F)F"),
+        ("phenol", "c[OH]"),
+        ("amide", "[#6]C(=O)[NX3]"),
+        ("urea", "[NX3]C(=O)[NX3]"),
+        ("sulfonamide", "[SX4](=O)(=O)[NX3]"),
+        ("carboxylic_acid", "[CX3](=O)[OX2H1,O-]"),
+        ("alkyne", "[CX2]#[CX2,CH1]"),
+        ("nitrile", "[CX2]#[NX1]"),
+        ("quaternary_n", "[NX4+]"),
+        ("nitro", "[$([NX3](=O)=O),$([NX3+](=O)[O-])]"),
+    ]),
+    "cyp3a4i": _compile([
+        ("imidazole", "c1c[nH,n]cn1"),
+        ("triazole", "c1nnc[nH,n]1"),
+        ("pyridine", "c1ccncc1"),
+        ("pyrimidine", "c1cncnc1"),
+        ("thiazole", "c1cscn1"),
+        ("benzimidazole", "c1ccc2[nH,n]cnc2c1"),
+        ("quinoline_isoquinoline", "c1ccc2ncccc2c1"),
+        ("furan", "c1ccoc1"),
+        ("thiophene", "c1ccsc1"),
+        ("methylenedioxyphenyl", "c1ccc2OCOc2c1"),
+        ("terminal_alkyne", "[CX2]#[CH1]"),
+        ("internal_alkyne", "[CX2]#[CX2]"),
+        ("cyclopropylamine", "[NX3]C1CC1"),
+        ("basic_tertiary_amine", "[NX3;H0;!$(NC=O);!$(NS=O);!$(Nc)]([CX4])([CX4])[CX4]"),
+        ("piperazine", "C1CNCCN1"),
+        ("piperidine", "C1CCNCC1"),
+        ("dihydropyridine", "C1=CC(C=CN1)"),
+        ("steroid_core", "C1CCC2C(C1)CCC3C2CCC4CCCCC34"),
+        ("macrocycle", "[r12,r13,r14,r15,r16,r17,r18,r19,r20]"),
+        ("tricyclic", "c1ccc2c(c1)[#6,#7,#8,#16]c3ccccc3[#6,#7,#8,#16]2"),
+        ("indole", "c1ccc2[nH]ccc2c1"),
+        ("o_methyl_aryl", "cO[CH3]"),
+        ("aryl_ether", "cO[#6]"),
+        ("aryl_halogen", "c[F,Cl,Br,I]"),
+        ("trifluoromethyl", "[CX4](F)(F)F"),
+        ("sulfonamide", "[SX4](=O)(=O)[NX3]"),
+        ("amide", "[#6]C(=O)[NX3]"),
+        ("urea", "[NX3]C(=O)[NX3]"),
+        ("carbamate", "[NX3]C(=O)O[#6]"),
+        ("ester", "[#6]C(=O)O[#6]"),
+        ("carboxylic_acid", "[CX3](=O)[OX2H1,O-]"),
+        ("phenol", "c[OH]"),
+        ("nitrile", "[CX2]#[NX1]"),
+        ("nitro", "[$([NX3](=O)=O),$([NX3+](=O)[O-])]"),
+    ]),
 }
 
 
@@ -332,7 +635,7 @@ def compute_domain_alerts(mol: Chem.Mol | None, neutral_mol: Chem.Mol | None, do
             excl_alerts, tpsa / asa, (hbd + hba) / heavy,
             n_no, formal_chg, abs_chg, qed_val,
         ]
-    else:  # cyp3a4s
+    elif domain == "cyp3a4s":
         soft_spots = float(counts[:8].sum())
         soft_flags = float(flags[:8].sum())
         large_lipo = 1.0 if (mw >= 350.0 and logp >= 2.0) else 0.0
@@ -341,6 +644,83 @@ def compute_domain_alerts(mol: Chem.Mol | None, neutral_mol: Chem.Mol | None, do
             mw / 500.0, logp, tpsa / asa, rot / heavy,
             fsp3, n_arom_rings, n_rings, n_no,
             hba, hbd, n_hal / heavy, formal_chg, abs_chg, qed_val,
+        ]
+    elif domain == "hia":
+        ro5_viol = float((mw > 500.0) + (logp > 5.0) + (hbd > 5.0) + (hba > 10.0))
+        veber_pass = 1.0 if (tpsa <= 140.0 and rot <= 10.0) else 0.0
+        egan_pass = 1.0 if (tpsa <= 131.6 and logp <= 5.88) else 0.0
+        excl_alerts = float(flags[:12].sum())
+        extra = [
+            ro5_viol, veber_pass, egan_pass, excl_alerts,
+            tpsa / 140.0, rot / 10.0, logp, mw / 500.0,
+            tpsa / asa, (hbd + hba) / heavy, n_no, n_no / heavy,
+            hbd, hba, fsp3, formal_chg, abs_chg, qed_val,
+        ]
+    elif domain == "bioav":
+        ro5_viol = float((mw > 500.0) + (logp > 5.0) + (hbd > 5.0) + (hba > 10.0))
+        veber_pass = 1.0 if (tpsa <= 140.0 and rot <= 10.0) else 0.0
+        egan_pass = 1.0 if (tpsa <= 131.6 and logp <= 5.88) else 0.0
+        rule4_pgp = 1.0 if (mw >= 400.0 and n_no >= 8.0) else 0.0
+        first_pass_sites = float(counts[9:13].sum() + counts[21:24].sum())
+        excl_alerts = float(flags[:9].sum())
+        extra = [
+            ro5_viol, veber_pass, egan_pass, rule4_pgp,
+            first_pass_sites, first_pass_sites / heavy, excl_alerts,
+            tpsa / asa, logp - 0.05 * tpsa, mw / 500.0,
+            rot / heavy, n_no, hbd, hba,
+            n_arom_rings, formal_chg, abs_chg, qed_val,
+        ]
+    elif domain == "cyp2c9s":
+        acid_cnt = float(counts[:11].sum())
+        acid_flag = 1.0 if acid_cnt > 0 else 0.0
+        soft_spots = float(counts[12:16].sum())
+        extra = [
+            acid_cnt, acid_flag, soft_spots, soft_spots / heavy,
+            mw / 500.0, logp, tpsa / asa, rot / heavy,
+            fsp3, n_arom_rings, n_rings, n_no,
+            hba, hbd, n_hal / heavy, formal_chg, abs_chg, qed_val,
+        ]
+    elif domain == "cyp2d6s":
+        basic_n = float(counts[:3].sum())
+        basic_flag = 1.0 if basic_n > 0 else 0.0
+        arom_basic = 1.0 if (basic_n > 0 and n_arom_rings >= 1.0) else 0.0
+        soft_spots = float(counts[12:17].sum())
+        extra = [
+            basic_n, basic_flag, arom_basic, soft_spots,
+            soft_spots / heavy, mw / 500.0, logp, tpsa / asa,
+            rot / heavy, fsp3, n_arom_rings, n_rings,
+            n_no, hba, hbd, formal_chg, abs_chg, qed_val,
+        ]
+    elif domain in ("cyp2c9i", "cyp2d6i", "cyp3a4i"):
+        heme_binders = float(counts[:10].sum())
+        heme_flag = 1.0 if heme_binders > 0 else 0.0
+        lipo_mw = mw * max(logp, 0.0) / 1000.0
+        large_lipo = 1.0 if (mw >= 350.0 and logp >= 2.5) else 0.0
+        tot_alerts = float(flags.sum())
+        extra = [
+            heme_binders, heme_flag, lipo_mw, large_lipo,
+            tot_alerts, mw / 500.0, logp, tpsa / asa,
+            rot / heavy, fsp3, n_arom_rings, n_rings,
+            n_no, hba, hbd, n_hal / heavy, formal_chg, qed_val,
+        ]
+    else:  # admet_reg
+        n_arom_atoms = float(sum(1 for a in m.GetAtoms() if a.GetIsAromatic()))
+        ap = n_arom_atoms / heavy
+        # Delaney (2004) ESOL deterministic aqueous solubility formula
+        esol_logS = 0.16 - 0.63 * logp - 0.0062 * mw + 0.066 * rot - 0.74 * ap
+        n_acid = float(counts[0] + counts[1] + counts[2] + counts[3] + counts[4])
+        n_base = float(counts[6] + counts[7] + counts[8] + counts[9] + counts[10])
+        is_zwitter = 1.0 if (n_acid > 0.0 and n_base > 0.0) else 0.0
+        soft_spots = float(counts[28:38].sum())
+        lipinski_viol = float(
+            (mw > 500.0) + (logp > 5.0) + (hbd > 5.0) + (hba > 10.0)
+        )
+        extra = [
+            esol_logS, ap, n_acid, n_base, is_zwitter,
+            n_base - n_acid, soft_spots, soft_spots / heavy,
+            lipinski_viol, tpsa / asa, tpsa / max(mw, 1.0),
+            (hbd + hba) / heavy, rot / heavy, fsp3,
+            n_hal / heavy, formal_chg, abs_chg, qed_val,
         ]
 
     return np.concatenate([counts, flags, np.array(extra, dtype=np.float32)]).astype(np.float32)

@@ -26,7 +26,7 @@ import numpy as np
 import torch
 from scipy.special import logit
 from scipy.stats import rankdata
-from sklearn.metrics import roc_auc_score
+from sklearn.metrics import average_precision_score, roc_auc_score
 from tdc.benchmark_group import admet_group
 
 CORE_DIR = Path(__file__).resolve().parent
@@ -57,20 +57,65 @@ from models import (
 )
 
 BENCH_MAP = {
-    "dili": {"tdc_name": "DILI", "display": "TDC.DILI", "n_repeats": 2},
-    "pgp": {"tdc_name": "Pgp_Broccatelli", "display": "TDC.Pgp_Broccatelli", "n_repeats": 2},
-    "bbb": {"tdc_name": "BBB_Martins", "display": "TDC.BBB_Martins", "n_repeats": 2},
+    "dili": {"tdc_name": "DILI", "display": "TDC.DILI", "metric": "roc-auc", "n_repeats": 2},
+    "pgp": {"tdc_name": "Pgp_Broccatelli", "display": "TDC.Pgp_Broccatelli", "metric": "roc-auc", "n_repeats": 2},
+    "bbb": {"tdc_name": "BBB_Martins", "display": "TDC.BBB_Martins", "metric": "roc-auc", "n_repeats": 2},
     "cyp3a4s": {
         "tdc_name": "CYP3A4_Substrate_CarbonMangels",
         "display": "TDC.CYP3A4_Substrate_CarbonMangels",
+        "metric": "roc-auc",
         "n_repeats": 2,
+    },
+    "hia": {"tdc_name": "HIA_Hou", "display": "TDC.HIA_Hou", "metric": "roc-auc", "n_repeats": 2},
+    "bioav": {"tdc_name": "Bioavailability_Ma", "display": "TDC.Bioavailability_Ma", "metric": "roc-auc", "n_repeats": 2},
+    "cyp2c9s": {
+        "tdc_name": "CYP2C9_Substrate_CarbonMangels",
+        "display": "TDC.CYP2C9_Substrate_CarbonMangels",
+        "metric": "pr-auc",
+        "n_repeats": 2,
+    },
+    "cyp2d6s": {
+        "tdc_name": "CYP2D6_Substrate_CarbonMangels",
+        "display": "TDC.CYP2D6_Substrate_CarbonMangels",
+        "metric": "pr-auc",
+        "n_repeats": 2,
+    },
+    "cyp2c9i": {
+        "tdc_name": "CYP2C9_Veith",
+        "display": "TDC.CYP2C9_Veith",
+        "metric": "pr-auc",
+        "n_repeats": 1,
+    },
+    "cyp2d6i": {
+        "tdc_name": "CYP2D6_Veith",
+        "display": "TDC.CYP2D6_Veith",
+        "metric": "pr-auc",
+        "n_repeats": 1,
+    },
+    "cyp3a4i": {
+        "tdc_name": "CYP3A4_Veith",
+        "display": "TDC.CYP3A4_Veith",
+        "metric": "pr-auc",
+        "n_repeats": 1,
     },
 }
 
 SEEDS = [1, 2, 3, 4, 5]
 
 
+def _score_fn(metric: str):
+    if metric == "pr-auc":
+        return average_precision_score
+    return roc_auc_score
+
+
+def _metric_label(metric: str) -> str:
+    return "AUPRC" if metric == "pr-auc" else "AUROC"
+
+
 def _blend_transform(p: np.ndarray, mode: str) -> np.ndarray:
+    if mode == "prob":
+        return np.asarray(p, dtype=np.float64)
     if mode == "rank":
         return rankdata(p) / len(p)
     z = logit(np.clip(p, 1e-5, 1.0 - 1e-5))
@@ -108,6 +153,8 @@ def stage_cv(bench: str, bdir: Path):
     torch.set_num_threads(8)
     cfg = BENCH_MAP[bench]
     n_repeats = cfg["n_repeats"]
+    score_fn = _score_fn(cfg["metric"])
+    mlabel = _metric_label(cfg["metric"])
     t0 = time.time()
 
     group = admet_group(path=str(SUITE_DIR / "data"))
@@ -167,21 +214,21 @@ def stage_cv(bench: str, bdir: Path):
             )
             for m, plist in preds.items():
                 oofs[m][rep_i, va_idx] = plist[0]
-            top_f = max((roc_auc_score(y[va_idx], plist[0]), m) for m, plist in preds.items())
+            top_f = max((score_fn(y[va_idx], plist[0]), m) for m, plist in preds.items())
             print(
                 f"  rep {rep_i+1}/{n_repeats} fold {fold_i+1}/5 ({time.time()-tf:.1f}s): "
-                f"best={top_f[1]} ({top_f[0]:.4f})",
+                f"best={top_f[1]} ({mlabel}={top_f[0]:.4f})",
                 flush=True,
             )
 
     np.savez(bdir / "cv_oof.npz", y=y, **oofs)
-    print(f"\n[{cfg['display']}] 2x5-fold Murcko-scaffold CV summary (elapsed {time.time()-t0:.1f}s):", flush=True)
+    print(f"\n[{cfg['display']}] {n_repeats}x5-fold Murcko-scaffold CV {mlabel} summary (elapsed {time.time()-t0:.1f}s):", flush=True)
     summary = []
     for m in ALL_MODEL_NAMES:
         fold_aucs = []
         for rep_i, folds in enumerate(repeats):
             for _, va_idx in folds:
-                fold_aucs.append(float(roc_auc_score(y[va_idx], oofs[m][rep_i, va_idx])))
+                fold_aucs.append(float(score_fn(y[va_idx], oofs[m][rep_i, va_idx])))
         summary.append((float(np.mean(fold_aucs)), float(np.std(fold_aucs)), m))
     for mean_a, std_a, m in sorted(summary, reverse=True):
         print(f"  {m:22s}: fold_mean={mean_a:.5f} +/- {std_a:.5f}", flush=True)
@@ -191,6 +238,7 @@ def _greedy_select_folds(
     oofs_t: dict[str, np.ndarray],
     y: np.ndarray,
     rep_fold_vas: list[tuple[int, np.ndarray]],
+    score_fn=roc_auc_score,
     max_steps: int = 20,
     tol: float = 2e-5,
 ) -> tuple[dict[str, float], float]:
@@ -204,7 +252,7 @@ def _greedy_select_folds(
         best_s = best_score
         for k in names:
             aucs = [
-                roc_auc_score(y[va], (cur_sums[fi] + oofs_t[k][rep_i, va]) / step)
+                score_fn(y[va], (cur_sums[fi] + oofs_t[k][rep_i, va]) / step)
                 for fi, (rep_i, va) in enumerate(rep_fold_vas)
             ]
             sc = float(np.mean(aucs))
@@ -237,6 +285,7 @@ def _family_top1_select(
     oofs_t: dict[str, np.ndarray],
     y: np.ndarray,
     rep_fold_vas: list[tuple[int, np.ndarray]],
+    score_fn=roc_auc_score,
     k_fam: int = 5,
 ) -> tuple[dict[str, float], float]:
     fam_best = []
@@ -246,7 +295,7 @@ def _family_top1_select(
             continue
         best_m, best_s = None, -1.0
         for m in avail:
-            sc = float(np.mean([roc_auc_score(y[va], oofs_t[m][r, va]) for r, va in rep_fold_vas]))
+            sc = float(np.mean([score_fn(y[va], oofs_t[m][r, va]) for r, va in rep_fold_vas]))
             if sc > best_s:
                 best_s, best_m = sc, m
         fam_best.append((best_s, best_m))
@@ -254,7 +303,7 @@ def _family_top1_select(
     chosen = [m for _, m in fam_best[:k_fam]]
     w = {m: 1.0 / len(chosen) for m in chosen}
     aucs = [
-        roc_auc_score(y[va], sum(w[m] * oofs_t[m][r, va] for m in chosen))
+        score_fn(y[va], sum(w[m] * oofs_t[m][r, va] for m in chosen))
         for r, va in rep_fold_vas
     ]
     return w, float(np.mean(aucs))
@@ -263,6 +312,8 @@ def _family_top1_select(
 def stage_select(bench: str, bdir: Path):
     cfg = BENCH_MAP[bench]
     n_repeats = cfg["n_repeats"]
+    score_fn = _score_fn(cfg["metric"])
+    mlabel = _metric_label(cfg["metric"])
 
     group = admet_group(path=str(SUITE_DIR / "data"))
     tv = group.get(cfg["tdc_name"])["train_val"].reset_index(drop=True)
@@ -277,18 +328,18 @@ def stage_select(bench: str, bdir: Path):
 
     per_member = {}
     for k, arr in oofs.items():
-        fold_aucs = [float(roc_auc_score(y[va], arr[rep_i, va])) for rep_i, va in rep_fold_vas]
+        fold_aucs = [float(score_fn(y[va], arr[rep_i, va])) for rep_i, va in rep_fold_vas]
         per_member[k] = {
             "fold_mean": round(float(np.mean(fold_aucs)), 5),
             "fold_std": round(float(np.std(fold_aucs)), 5),
         }
 
-    print(f"[{cfg['display']}] Loaded {len(oofs)} models on {n_repeats}x5-fold Murcko-scaffold CV ({n} train_val):")
+    print(f"[{cfg['display']}] Loaded {len(oofs)} models on {n_repeats}x5-fold Murcko-scaffold CV {mlabel} ({n} train_val):")
     for k, st in sorted(per_member.items(), key=lambda kv: -kv[1]["fold_mean"]):
         print(f"  {k:22s}: fold_mean={st['fold_mean']:.5f} +/- {st['fold_std']:.5f}")
 
     results = {}
-    for mode in ("rank", "zlogit"):
+    for mode in ("rank", "zlogit", "prob"):
         oofs_t = {}
         for k, arr in oofs.items():
             norm = np.zeros_like(arr, dtype=np.float64)
@@ -297,8 +348,8 @@ def stage_select(bench: str, bdir: Path):
             oofs_t[k] = norm
 
         for strat_name, sel_fn in [
-            (f"greedy_{mode}", lambda vas: _greedy_select_folds(oofs_t, y, vas, max_steps=20, tol=2e-5)),
-            (f"family5_{mode}", lambda vas: _family_top1_select(oofs_t, y, vas, k_fam=5)),
+            (f"greedy_{mode}", lambda vas: _greedy_select_folds(oofs_t, y, vas, score_fn=score_fn, max_steps=20, tol=2e-5)),
+            (f"family5_{mode}", lambda vas: _family_top1_select(oofs_t, y, vas, score_fn=score_fn, k_fam=5)),
         ]:
             w_full, sc_full = sel_fn(rep_fold_vas)
             nested_aucs = []
@@ -308,7 +359,7 @@ def stage_select(bench: str, bdir: Path):
                     w_sub, _ = sel_fn(inner_vas)
                     va = folds[hold_fi][1]
                     pred_va = sum(w * oofs_t[k][rep_i, va] for k, w in w_sub.items())
-                    nested_aucs.append(float(roc_auc_score(y[va], pred_va)))
+                    nested_aucs.append(float(score_fn(y[va], pred_va)))
 
             nested_mean = float(np.mean(nested_aucs))
             nested_std = float(np.std(nested_aucs))
@@ -329,6 +380,8 @@ def stage_select(bench: str, bdir: Path):
     best = results[best_key]
     out = {
         "benchmark": cfg["display"],
+        "metric": mlabel,
+        "tdc_metric": cfg["metric"],
         "strategy": best_key,
         "blend_mode": best["blend_mode"],
         "greedy_weights": best["weights"],
@@ -394,6 +447,9 @@ def stage_final(bench: str, bdir: Path):
     torch.set_num_threads(8)
     t0 = time.time()
     bcfg = BENCH_MAP[bench]
+    score_fn = _score_fn(bcfg["metric"])
+    mlabel = _metric_label(bcfg["metric"])
+    mkey = mlabel.lower()
 
     wcfg = json.loads((bdir / "weights.json").read_text())
     W: dict[str, float] = wcfg["greedy_weights"]
@@ -473,8 +529,8 @@ def stage_final(bench: str, bdir: Path):
             member_preds[k].append({name: allp[k]})
         ens_pred = sum(w * _blend_transform(allp[k], blend_mode) for k, w in W.items())
         ens_preds.append({name: ens_pred})
-        per_m = " ".join(f"{k}={roc_auc_score(y_te, allp[k]):.4f}" for k in sorted(W))
-        print(f"  seed {seed} ({time.time() - ts:.1f}s): ENS={roc_auc_score(y_te, ens_pred):.5f} | {per_m}", flush=True)
+        per_m = " ".join(f"{k}={score_fn(y_te, allp[k]):.4f}" for k in sorted(W))
+        print(f"  seed {seed} ({time.time() - ts:.1f}s): ENS {mlabel}={score_fn(y_te, ens_pred):.5f} | {per_m}", flush=True)
 
     ens_eval = [float(x) for x in group.evaluate_many(ens_preds)[name]]
     member_eval = {k: [float(x) for x in group.evaluate_many(v)[name]] for k, v in member_preds.items()}
@@ -488,7 +544,7 @@ def stage_final(bench: str, bdir: Path):
         allp = _run_one_seed(y_perm, seed=seed)
         ens_pred = sum(w * _blend_transform(allp[k], blend_mode) for k, w in W.items())
         neg_preds.append({name: ens_pred})
-        print(f"  perm seed {seed} ({time.time() - ts:.1f}s): perm ENS AUROC = {roc_auc_score(y_te, ens_pred):.5f}", flush=True)
+        print(f"  perm seed {seed} ({time.time() - ts:.1f}s): perm ENS {mlabel} = {score_fn(y_te, ens_pred):.5f}", flush=True)
 
     neg_eval = [float(x) for x in group.evaluate_many(neg_preds)[name]]
 
@@ -501,8 +557,8 @@ def stage_final(bench: str, bdir: Path):
     ts_iso = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     with log_path.open("a") as f:
         f.write(
-            f"run={run_num} ts={ts_iso} blend={blend_mode} "
-            f"test_auroc={ens_eval[0]:.5f}+/-{ens_eval[1]:.5f} "
+            f"run={run_num} ts={ts_iso} metric={mlabel} blend={blend_mode} "
+            f"test_{mkey}={ens_eval[0]:.5f}+/-{ens_eval[1]:.5f} "
             f"neg_ctrl={neg_eval[0]:.5f}+/-{neg_eval[1]:.5f}\n"
         )
 
@@ -510,14 +566,19 @@ def stage_final(bench: str, bdir: Path):
         "run_number": run_num,
         "timestamp_utc": ts_iso,
         "benchmark": bcfg["display"],
+        "metric": mlabel,
+        "tdc_metric": bcfg["metric"],
         "n_train_val": n_tv,
         "n_test": n_te,
+        "test_pos_rate": round(float(y_te.mean()), 5),
+        "strategy": wcfg.get("strategy"),
         "blend_mode": blend_mode,
         "weights": W,
         "cv_nested_fold_mean": wcfg.get("cv_nested_fold_mean"),
         "cv_nested_fold_std": wcfg.get("cv_nested_fold_std"),
         "cv_full_fold_mean": wcfg.get("cv_full_fold_mean"),
-        "official_5seed_test_auroc": ens_eval,
+        "official_5seed_test_score": ens_eval,
+        f"official_5seed_test_{mkey}": ens_eval,
         "official_5seed_members": member_eval,
         "planted_label_permutation_neg_ctrl": neg_eval,
         "elapsed_sec": round(time.time() - t0, 1),
@@ -526,10 +587,22 @@ def stage_final(bench: str, bdir: Path):
     out_json.write_text(json.dumps(res, indent=2) + "\n")
 
     print(f"\n================ FINAL {bcfg['display']} RESULT ================", flush=True)
-    print(f"  Official 5-seed Test AUROC : {ens_eval[0]:.4f} +/- {ens_eval[1]:.4f}", flush=True)
-    print(f"  Planted Neg-Control AUROC  : {neg_eval[0]:.4f} +/- {neg_eval[1]:.4f}", flush=True)
-    print(f"  Final Run Count            : {run_num} (logged to {log_path})", flush=True)
-    print(f"  Saved                      : {out_json}", flush=True)
+    print(f"  Official 5-seed Test {mlabel} : {ens_eval[0]:.4f} +/- {ens_eval[1]:.4f}", flush=True)
+    print(f"  Planted Neg-Control {mlabel}  : {neg_eval[0]:.4f} +/- {neg_eval[1]:.4f}", flush=True)
+    print(f"  Final Run Count               : {run_num} (logged to {log_path})", flush=True)
+    print(f"  Saved                         : {out_json}", flush=True)
+
+    # Free disk space immediately after locked final results are persisted
+    removed = 0
+    for pat in ("cache_*.npz", "cache_*.npy"):
+        for p in bdir.glob(pat):
+            try:
+                p.unlink()
+                removed += 1
+            except OSError:
+                pass
+    if removed:
+        print(f"  Cleaned {removed} cache file(s) from {bdir}", flush=True)
 
 
 def main():

@@ -1,0 +1,63 @@
+{
+  "run_number": 1,
+  "timestamp_utc": "2026-12-20T11:00:33+00:00",
+  "benchmark": "TDC.LD50_Zhu",
+  "metric": "mae",
+  "n_train_val": 5907,
+  "n_test": 1478,
+  "target_transform": "raw",
+  "blend_mode": "mean",
+  "strategy": "raw__greedy_mean",
+  "weights": {
+    "et_maplight_gnn": 0.25,
+    "res_mlp_all": 0.25,
+    "svr_hybrid_lap": 0.25,
+    "svr_ruzicka_fp": 0.25
+  },
+  "cv_nested_fold_mean": 0.43554,
+  "cv_nested_fold_std": 0.00795,
+  "cv_full_fold_mean": 0.43417,
+  "official_5seed_test_mae": [
+    0.55,
+    0.003
+  ],
+  "exact_5seed_test": [
+    0.54982,
+    0.00292
+  ],
+  "per_seed_test": [
+    0.54585,
+    0.55495,
+    0.54945,
+    0.54932,
+    0.5495
+  ],
+  "official_5seed_members": {
+    "et_maplight_gnn": [
+      0.58,
+      0.002
+    ],
+    "res_mlp_all": [
+      0.569,
+      0.011
+    ],
+    "svr_hybrid_lap": [
+      0.565,
+      0.0
+    ],
+    "svr_ruzicka_fp": [
+      0.57,
+      0.0
+    ]
+  },
+  "planted_label_permutation_neg_ctrl": [
+    0.86,
+    0.018
+  ],
+  "exact_5seed_neg_ctrl": [
+    0.85989,
+    0.01755
+  ],
+  "null_constant_median_mae": 0.83584,
+  "elapsed_sec": 771.9
+}

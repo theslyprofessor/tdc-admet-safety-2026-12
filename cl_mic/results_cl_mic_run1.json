@@ -1,0 +1,68 @@
+{
+  "run_number": 1,
+  "timestamp_utc": "2026-12-20T08:32:33+00:00",
+  "benchmark": "TDC.Clearance_Microsome_AZ",
+  "metric": "spearman",
+  "n_train_val": 881,
+  "n_test": 221,
+  "target_transform": "log1p",
+  "blend_mode": "rank",
+  "strategy": "log1p__family5_rank",
+  "weights": {
+    "svr_hybrid_lap": 0.2,
+    "xgb_multi_gnn": 0.2,
+    "ridge_multimodal": 0.2,
+    "krr_chemeleon": 0.2,
+    "res_mlp_all": 0.2
+  },
+  "cv_nested_fold_mean": 0.63855,
+  "cv_nested_fold_std": 0.0956,
+  "cv_full_fold_mean": 0.65184,
+  "official_5seed_test_spearman": [
+    0.616,
+    0.003
+  ],
+  "exact_5seed_test": [
+    0.61577,
+    0.00256
+  ],
+  "per_seed_test": [
+    0.61653,
+    0.61958,
+    0.61158,
+    0.61541,
+    0.61577
+  ],
+  "official_5seed_members": {
+    "svr_hybrid_lap": [
+      0.618,
+      0.0
+    ],
+    "xgb_multi_gnn": [
+      0.611,
+      0.008
+    ],
+    "ridge_multimodal": [
+      0.607,
+      0.0
+    ],
+    "krr_chemeleon": [
+      0.592,
+      0.0
+    ],
+    "res_mlp_all": [
+      0.583,
+      0.007
+    ]
+  },
+  "planted_label_permutation_neg_ctrl": [
+    0.034,
+    0.106
+  ],
+  "exact_5seed_neg_ctrl": [
+    0.03373,
+    0.1063
+  ],
+  "null_constant_median_mae": 25.92643,
+  "elapsed_sec": 528.0
+}

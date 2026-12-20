@@ -1,0 +1,63 @@
+{
+  "run_number": 1,
+  "timestamp_utc": "2026-12-20T07:34:37+00:00",
+  "benchmark": "TDC.VDss_Lombardo",
+  "metric": "spearman",
+  "n_train_val": 904,
+  "n_test": 226,
+  "target_transform": "log1p",
+  "blend_mode": "rank",
+  "strategy": "log1p__greedy_rank",
+  "weights": {
+    "ft_chemeleon_reg": 0.2,
+    "res_mlp_all": 0.4,
+    "rf_maplight_gnn": 0.2,
+    "svr_desc_lap": 0.2
+  },
+  "cv_nested_fold_mean": 0.73442,
+  "cv_nested_fold_std": 0.03915,
+  "cv_full_fold_mean": 0.74496,
+  "official_5seed_test_spearman": [
+    0.715,
+    0.003
+  ],
+  "exact_5seed_test": [
+    0.71558,
+    0.00332
+  ],
+  "per_seed_test": [
+    0.70967,
+    0.71904,
+    0.71534,
+    0.71846,
+    0.71541
+  ],
+  "official_5seed_members": {
+    "ft_chemeleon_reg": [
+      0.678,
+      0.003
+    ],
+    "res_mlp_all": [
+      0.675,
+      0.005
+    ],
+    "rf_maplight_gnn": [
+      0.71,
+      0.003
+    ],
+    "svr_desc_lap": [
+      0.672,
+      0.0
+    ]
+  },
+  "planted_label_permutation_neg_ctrl": [
+    -0.057,
+    0.092
+  ],
+  "exact_5seed_neg_ctrl": [
+    -0.05731,
+    0.09223
+  ],
+  "null_constant_median_mae": 2.09805,
+  "elapsed_sec": 146.6
+}

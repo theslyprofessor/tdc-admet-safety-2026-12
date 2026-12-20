@@ -1,0 +1,1 @@
+run=1 ts=2026-12-20T10:25:52+00:00 metric=AUPRC blend=prob test_auprc=0.81900+/-0.00100 neg_ctrl=0.33200+/-0.02500

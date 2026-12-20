@@ -1,0 +1,1 @@
+run=1 ts=2026-12-20T07:39:55+00:00 metric=AUPRC blend=rank test_auprc=0.72900+/-0.00200 neg_ctrl=0.35300+/-0.07000

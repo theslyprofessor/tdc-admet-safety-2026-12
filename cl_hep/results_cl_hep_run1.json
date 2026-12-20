@@ -1,0 +1,68 @@
+{
+  "run_number": 1,
+  "timestamp_utc": "2026-12-20T08:01:07+00:00",
+  "benchmark": "TDC.Clearance_Hepatocyte_AZ",
+  "metric": "spearman",
+  "n_train_val": 970,
+  "n_test": 243,
+  "target_transform": "log1p",
+  "blend_mode": "rank",
+  "strategy": "log1p__family5_rank",
+  "weights": {
+    "svr_hybrid_all": 0.2,
+    "lgbm_multi_gnn": 0.2,
+    "et_maplight_gnn": 0.2,
+    "svr_ruzicka_fp": 0.2,
+    "ft_chemeleon_reg": 0.2
+  },
+  "cv_nested_fold_mean": 0.5423,
+  "cv_nested_fold_std": 0.04007,
+  "cv_full_fold_mean": 0.54868,
+  "official_5seed_test_spearman": [
+    0.497,
+    0.004
+  ],
+  "exact_5seed_test": [
+    0.49662,
+    0.00431
+  ],
+  "per_seed_test": [
+    0.49909,
+    0.49048,
+    0.49269,
+    0.50196,
+    0.49891
+  ],
+  "official_5seed_members": {
+    "svr_hybrid_all": [
+      0.503,
+      0.0
+    ],
+    "lgbm_multi_gnn": [
+      0.491,
+      0.007
+    ],
+    "et_maplight_gnn": [
+      0.461,
+      0.005
+    ],
+    "svr_ruzicka_fp": [
+      0.457,
+      0.0
+    ],
+    "ft_chemeleon_reg": [
+      0.462,
+      0.013
+    ]
+  },
+  "planted_label_permutation_neg_ctrl": [
+    -0.009,
+    0.07
+  ],
+  "exact_5seed_neg_ctrl": [
+    -0.00914,
+    0.06998
+  ],
+  "null_constant_median_mae": 33.73405,
+  "elapsed_sec": 270.3
+}

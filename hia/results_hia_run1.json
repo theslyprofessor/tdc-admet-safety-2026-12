@@ -1,0 +1,57 @@
+{
+  "run_number": 1,
+  "timestamp_utc": "2026-12-20T06:42:59+00:00",
+  "benchmark": "TDC.HIA_Hou",
+  "metric": "AUROC",
+  "tdc_metric": "roc-auc",
+  "n_train_val": 461,
+  "n_test": 117,
+  "test_pos_rate": 0.76923,
+  "strategy": "family5_prob",
+  "blend_mode": "prob",
+  "weights": {
+    "ft_chemeleon_reg": 0.2,
+    "svc_desc_lap": 0.2,
+    "svc_hybrid_c5": 0.2,
+    "cb_multi_all": 0.2,
+    "rf_maplight_gnn": 0.2
+  },
+  "cv_nested_fold_mean": 0.99235,
+  "cv_nested_fold_std": 0.00898,
+  "cv_full_fold_mean": 0.99215,
+  "official_5seed_test_score": [
+    0.987,
+    0.001
+  ],
+  "official_5seed_test_auroc": [
+    0.987,
+    0.001
+  ],
+  "official_5seed_members": {
+    "ft_chemeleon_reg": [
+      0.971,
+      0.006
+    ],
+    "svc_desc_lap": [
+      0.964,
+      0.0
+    ],
+    "svc_hybrid_c5": [
+      0.984,
+      0.0
+    ],
+    "cb_multi_all": [
+      0.98,
+      0.003
+    ],
+    "rf_maplight_gnn": [
+      0.977,
+      0.001
+    ]
+  },
+  "planted_label_permutation_neg_ctrl": [
+    0.526,
+    0.076
+  ],
+  "elapsed_sec": 259.2
+}

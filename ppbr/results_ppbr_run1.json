@@ -1,0 +1,63 @@
+{
+  "run_number": 1,
+  "timestamp_utc": "2026-12-20T09:37:06+00:00",
+  "benchmark": "TDC.PPBR_AZ",
+  "metric": "mae",
+  "n_train_val": 2231,
+  "n_test": 559,
+  "target_transform": "log1p_inv100",
+  "blend_mode": "mean",
+  "strategy": "log1p_inv100__greedy_mean",
+  "weights": {
+    "res_mlp_all": 0.25,
+    "ridge_multimodal": 0.25,
+    "svr_desc_lap": 0.375,
+    "svr_hybrid_all": 0.125
+  },
+  "cv_nested_fold_mean": 7.82136,
+  "cv_nested_fold_std": 0.33308,
+  "cv_full_fold_mean": 7.69112,
+  "official_5seed_test_mae": [
+    6.689,
+    0.04
+  ],
+  "exact_5seed_test": [
+    6.68919,
+    0.03955
+  ],
+  "per_seed_test": [
+    6.722,
+    6.66036,
+    6.70768,
+    6.72952,
+    6.62638
+  ],
+  "official_5seed_members": {
+    "res_mlp_all": [
+      7.37,
+      0.183
+    ],
+    "ridge_multimodal": [
+      7.235,
+      0.014
+    ],
+    "svr_desc_lap": [
+      6.714,
+      0.0
+    ],
+    "svr_hybrid_all": [
+      6.956,
+      0.0
+    ]
+  },
+  "planted_label_permutation_neg_ctrl": [
+    10.397,
+    0.191
+  ],
+  "exact_5seed_neg_ctrl": [
+    10.39725,
+    0.19037
+  ],
+  "null_constant_median_mae": 9.9207,
+  "elapsed_sec": 216.9
+}

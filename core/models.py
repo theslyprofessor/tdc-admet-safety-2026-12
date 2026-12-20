@@ -214,7 +214,7 @@ def _train_predict_res_mlp(
     np.random.seed(seed)
     n = X_tr.shape[0]
     hidden = 256 if n < 600 else 384
-    batch_size = 32 if n < 600 else 64
+    batch_size = 32 if n < 600 else (128 if n > 3000 else 64)
     epochs = 26
     swa_last = 6
 
@@ -306,7 +306,7 @@ def _train_predict_chemeleon_reg(
     torch.manual_seed(seed)
     np.random.seed(seed)
     n = len(tr_idx)
-    batch_size = 32 if n < 600 else 64
+    batch_size = 32 if n < 600 else (128 if n > 3000 else 64)
     epochs = 14 if n < 600 else 12
     swa_last = 4
 
@@ -411,8 +411,8 @@ def _train_predict_gin_fused(
     torch.manual_seed(seed)
     np.random.seed(seed)
     n = len(tr_idx)
-    batch_size = 32 if n < 600 else 64
-    epochs = 20 if n < 600 else 16
+    batch_size = 32 if n < 600 else (128 if n > 3000 else 64)
+    epochs = 20 if n < 600 else (12 if n > 3000 else 16)
     swa_last = 4
 
     backbone = PretrainedGIN.from_checkpoint(WEIGHTS_DIR / "pretrain_gnns" / f"{ckpt_name}.pth", drop_ratio=0.25)

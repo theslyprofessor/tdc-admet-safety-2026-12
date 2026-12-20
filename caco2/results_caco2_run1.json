@@ -1,0 +1,58 @@
+{
+  "run_number": 1,
+  "timestamp_utc": "2026-12-20T07:09:09+00:00",
+  "benchmark": "TDC.Caco2_Wang",
+  "metric": "mae",
+  "n_train_val": 728,
+  "n_test": 182,
+  "target_transform": "raw",
+  "blend_mode": "mean",
+  "strategy": "raw__greedy_mean",
+  "weights": {
+    "res_mlp_all": 0.4,
+    "svr_hybrid_lap": 0.4,
+    "svr_ruzicka_fp": 0.2
+  },
+  "cv_nested_fold_mean": 0.36223,
+  "cv_nested_fold_std": 0.01612,
+  "cv_full_fold_mean": 0.3554,
+  "official_5seed_test_mae": [
+    0.28,
+    0.013
+  ],
+  "exact_5seed_test": [
+    0.28031,
+    0.01266
+  ],
+  "per_seed_test": [
+    0.2776,
+    0.30338,
+    0.28252,
+    0.27015,
+    0.26789
+  ],
+  "official_5seed_members": {
+    "res_mlp_all": [
+      0.395,
+      0.036
+    ],
+    "svr_hybrid_lap": [
+      0.273,
+      0.0
+    ],
+    "svr_ruzicka_fp": [
+      0.281,
+      0.0
+    ]
+  },
+  "planted_label_permutation_neg_ctrl": [
+    0.62,
+    0.033
+  ],
+  "exact_5seed_neg_ctrl": [
+    0.61953,
+    0.03242
+  ],
+  "null_constant_median_mae": 0.58559,
+  "elapsed_sec": 50.6
+}

@@ -1,0 +1,68 @@
+{
+  "run_number": 1,
+  "timestamp_utc": "2026-12-20T06:58:18+00:00",
+  "benchmark": "TDC.Half_Life_Obach",
+  "metric": "spearman",
+  "n_train_val": 532,
+  "n_test": 135,
+  "target_transform": "log1p",
+  "blend_mode": "rank",
+  "strategy": "log1p__family5_rank",
+  "weights": {
+    "svr_hybrid_lap": 0.2,
+    "et_maplight_gnn": 0.2,
+    "xgb_multi_gnn": 0.2,
+    "ft_chemeleon_reg": 0.2,
+    "svr_ruzicka_fp": 0.2
+  },
+  "cv_nested_fold_mean": 0.5452,
+  "cv_nested_fold_std": 0.07098,
+  "cv_full_fold_mean": 0.55612,
+  "official_5seed_test_spearman": [
+    0.596,
+    0.003
+  ],
+  "exact_5seed_test": [
+    0.59607,
+    0.00327
+  ],
+  "per_seed_test": [
+    0.59766,
+    0.59475,
+    0.6004,
+    0.59693,
+    0.59061
+  ],
+  "official_5seed_members": {
+    "svr_hybrid_lap": [
+      0.608,
+      0.0
+    ],
+    "et_maplight_gnn": [
+      0.6,
+      0.006
+    ],
+    "xgb_multi_gnn": [
+      0.596,
+      0.009
+    ],
+    "ft_chemeleon_reg": [
+      0.44,
+      0.015
+    ],
+    "svr_ruzicka_fp": [
+      0.601,
+      0.0
+    ]
+  },
+  "planted_label_permutation_neg_ctrl": [
+    -0.034,
+    0.09
+  ],
+  "exact_5seed_neg_ctrl": [
+    -0.03387,
+    0.08979
+  ],
+  "null_constant_median_mae": 8.37126,
+  "elapsed_sec": 348.0
+}

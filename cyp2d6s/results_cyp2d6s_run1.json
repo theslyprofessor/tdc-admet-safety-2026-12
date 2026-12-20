@@ -1,0 +1,57 @@
+{
+  "run_number": 1,
+  "timestamp_utc": "2026-12-20T07:39:55+00:00",
+  "benchmark": "TDC.CYP2D6_Substrate_CarbonMangels",
+  "metric": "AUPRC",
+  "tdc_metric": "pr-auc",
+  "n_train_val": 532,
+  "n_test": 135,
+  "test_pos_rate": 0.31852,
+  "strategy": "family5_rank",
+  "blend_mode": "rank",
+  "weights": {
+    "svc_hybrid_lap": 0.2,
+    "et_maplight_gnn": 0.2,
+    "svc_desc_lap": 0.2,
+    "lgbm_multi_gnn": 0.2,
+    "ft_chemeleon_reg": 0.2
+  },
+  "cv_nested_fold_mean": 0.62836,
+  "cv_nested_fold_std": 0.06784,
+  "cv_full_fold_mean": 0.63908,
+  "official_5seed_test_score": [
+    0.729,
+    0.002
+  ],
+  "official_5seed_test_auprc": [
+    0.729,
+    0.002
+  ],
+  "official_5seed_members": {
+    "svc_hybrid_lap": [
+      0.723,
+      0.0
+    ],
+    "et_maplight_gnn": [
+      0.729,
+      0.006
+    ],
+    "svc_desc_lap": [
+      0.719,
+      0.0
+    ],
+    "lgbm_multi_gnn": [
+      0.662,
+      0.014
+    ],
+    "ft_chemeleon_reg": [
+      0.725,
+      0.005
+    ]
+  },
+  "planted_label_permutation_neg_ctrl": [
+    0.353,
+    0.07
+  ],
+  "elapsed_sec": 156.4
+}
