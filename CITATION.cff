@@ -1,0 +1,61 @@
+cff-version: 1.2.0
+title: "Full 22/22 Harvard TDC ADMET Benchmark Suite (Zero-Bioassay-Pretraining Harness^2)"
+message: "If you use this software, benchmark suite, or audit logs, please cite it using the metadata from this file."
+type: software
+version: "1.0.0"
+date-released: "2026-12-20"
+license: MIT
+authors:
+  - family-names: Tiruviluamala
+    given-names: Nakul
+    orcid: "https://orcid.org/0009-0006-0839-4667"
+    email: ntiruviluamala@swccd.edu
+    affiliation: "Southwestern College; University of California, San Diego"
+  - family-names: Tiruviluamala
+    given-names: Parvathi
+    name-suffix: MD
+    affiliation: "Independent Clinical Reviewer"
+repository-code: "https://github.com/theslyprofessor/tdc-admet-safety-2026-12"
+url: "https://github.com/theslyprofessor/tdc-admet-safety-2026-12"
+abstract: >-
+  Zero-leakage, zero-bioassay-pretraining molecular ensemble suite evaluated across
+  all 22 official Harvard Therapeutics Data Commons (TDC) ADMET benchmarks under
+  single locked run=1 evaluation across official seeds [1, 2, 3, 4, 5] with
+  mandatory 5-seed planted label-permutation negative controls on every endpoint.
+  Achieves 10 official live #1 records on tdcommons.ai (11 #1s counting
+  Bioavailability_Ma against reproduced literature), 20/22 in the official live
+  Top 5 (21/22 counting Bioavailability_Ma), and 22/22 passed negative controls.
+keywords:
+  - ADMET
+  - Therapeutics Data Commons
+  - drug safety
+  - molecular property prediction
+  - zero-leakage benchmarking
+  - cheminformatics
+  - virtual screening
+references:
+  - type: article
+    title: "Therapeutics Data Commons: Machine Learning Datasets and Tasks for Drug Discovery and Development"
+    authors:
+      - family-names: Huang
+        given-names: Kexin
+      - family-names: Fu
+        given-names: Tianfan
+      - family-names: Gao
+        given-names: Wenhao
+      - family-names: Zhao
+        given-names: Yue
+      - family-names: Roohani
+        given-names: Yusuf
+      - family-names: Leskovec
+        given-names: Jure
+      - family-names: Coley
+        given-names: Connor W.
+      - family-names: Xiao
+        given-names: Cao
+      - family-names: Sun
+        given-names: Jimeng
+      - family-names: Zitnik
+        given-names: Marinka
+    year: 2021
+    journal: "Proceedings of the Neural Information Processing Systems Track on Datasets and Benchmarks (NeurIPS)"
