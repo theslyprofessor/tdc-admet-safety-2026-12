@@ -1,0 +1,340 @@
+{
+  "tdc_oof": {
+    "ames": {
+      "tdc_name": "AMES",
+      "metric": "auroc",
+      "n": 5821,
+      "median_max_tanimoto": 0.4857,
+      "bins": [
+        {
+          "bin": "<0.3",
+          "n": 409,
+          "n_pos": 153,
+          "metric": 0.8082,
+          "brier": 0.1644
+        },
+        {
+          "bin": "0.3-0.5",
+          "n": 2581,
+          "n_pos": 1261,
+          "metric": 0.8311,
+          "brier": 0.169
+        },
+        {
+          "bin": "0.5-0.7",
+          "n": 2123,
+          "n_pos": 1280,
+          "metric": 0.893,
+          "brier": 0.1256
+        },
+        {
+          "bin": ">=0.7",
+          "n": 708,
+          "n_pos": 410,
+          "metric": 0.9619,
+          "brier": 0.0712
+        }
+      ]
+    },
+    "herg_v4": {
+      "tdc_name": "hERG",
+      "metric": "auroc",
+      "n": 523,
+      "median_max_tanimoto": 0.3455,
+      "bins": [
+        {
+          "bin": "<0.3",
+          "n": 181,
+          "n_pos": 98,
+          "metric": 0.8644,
+          "brier": 0.1454
+        },
+        {
+          "bin": "0.3-0.5",
+          "n": 210,
+          "n_pos": 153,
+          "metric": 0.8884,
+          "brier": 0.1124
+        },
+        {
+          "bin": "0.5-0.7",
+          "n": 80,
+          "n_pos": 64,
+          "metric": 0.8652,
+          "brier": 0.1007
+        },
+        {
+          "bin": ">=0.7",
+          "n": 52,
+          "n_pos": 39,
+          "metric": 0.9191,
+          "brier": 0.1088
+        }
+      ]
+    },
+    "cyp3a4i": {
+      "tdc_name": "CYP3A4_Veith",
+      "metric": "auprc",
+      "n": 9861,
+      "median_max_tanimoto": 0.4655,
+      "bins": [
+        {
+          "bin": "<0.3",
+          "n": 548,
+          "n_pos": 137,
+          "metric": 0.6922,
+          "brier": 0.1206
+        },
+        {
+          "bin": "0.3-0.5",
+          "n": 5032,
+          "n_pos": 1800,
+          "metric": 0.7883,
+          "brier": 0.1334
+        },
+        {
+          "bin": "0.5-0.7",
+          "n": 2826,
+          "n_pos": 1257,
+          "metric": 0.9246,
+          "brier": 0.0942
+        },
+        {
+          "bin": ">=0.7",
+          "n": 1455,
+          "n_pos": 834,
+          "metric": 0.9603,
+          "brier": 0.0817
+        }
+      ]
+    },
+    "ppbr": {
+      "tdc_name": "PPBR_AZ",
+      "metric": "mae",
+      "n": 2231,
+      "median_max_tanimoto": 0.4694,
+      "bins": [
+        {
+          "bin": "<0.3",
+          "n": 496,
+          "mae": 9.9397,
+          "rmse": 15.9775
+        },
+        {
+          "bin": "0.3-0.5",
+          "n": 694,
+          "mae": 8.4758,
+          "rmse": 14.7495
+        },
+        {
+          "bin": "0.5-0.7",
+          "n": 666,
+          "mae": 5.8458,
+          "rmse": 9.5983
+        },
+        {
+          "bin": ">=0.7",
+          "n": 375,
+          "mae": 6.542,
+          "rmse": 11.0865
+        }
+      ]
+    },
+    "lipo": {
+      "tdc_name": "Lipophilicity_AstraZeneca",
+      "metric": "mae",
+      "n": 3360,
+      "median_max_tanimoto": 0.5455,
+      "bins": [
+        {
+          "bin": "<0.3",
+          "n": 328,
+          "mae": 0.6436,
+          "rmse": 0.8406
+        },
+        {
+          "bin": "0.3-0.5",
+          "n": 1110,
+          "mae": 0.5382,
+          "rmse": 0.6999
+        },
+        {
+          "bin": "0.5-0.7",
+          "n": 1150,
+          "mae": 0.3959,
+          "rmse": 0.5121
+        },
+        {
+          "bin": ">=0.7",
+          "n": 772,
+          "mae": 0.3491,
+          "rmse": 0.469
+        }
+      ]
+    },
+    "solubility": {
+      "tdc_name": "Solubility_AqSolDB",
+      "metric": "mae",
+      "n": 7985,
+      "median_max_tanimoto": 0.5,
+      "bins": [
+        {
+          "bin": "<0.3",
+          "n": 509,
+          "mae": 0.9941,
+          "rmse": 1.4273
+        },
+        {
+          "bin": "0.3-0.5",
+          "n": 3349,
+          "mae": 0.6778,
+          "rmse": 0.961
+        },
+        {
+          "bin": "0.5-0.7",
+          "n": 2723,
+          "mae": 0.61,
+          "rmse": 0.9304
+        },
+        {
+          "bin": ">=0.7",
+          "n": 1404,
+          "mae": 0.6958,
+          "rmse": 1.1173
+        }
+      ]
+    },
+    "ld50": {
+      "tdc_name": "LD50_Zhu",
+      "metric": "mae",
+      "n": 5907,
+      "median_max_tanimoto": 0.4595,
+      "bins": [
+        {
+          "bin": "<0.3",
+          "n": 499,
+          "mae": 0.6018,
+          "rmse": 0.8365
+        },
+        {
+          "bin": "0.3-0.5",
+          "n": 2889,
+          "mae": 0.4573,
+          "rmse": 0.6163
+        },
+        {
+          "bin": "0.5-0.7",
+          "n": 1878,
+          "mae": 0.3941,
+          "rmse": 0.5385
+        },
+        {
+          "bin": ">=0.7",
+          "n": 641,
+          "mae": 0.3185,
+          "rmse": 0.4364
+        }
+      ]
+    }
+  },
+  "clinical_wave1": {
+    "n_total": 1017,
+    "median_max_tanimoto": 0.4688,
+    "bin_counts_all": {
+      "<0.3": 159,
+      "0.3-0.5": 387,
+      "0.5-0.7": 310,
+      ">=0.7": 161
+    },
+    "bbw_tox_mean_by_tan": [
+      {
+        "bin": "<0.3",
+        "n": 54,
+        "n_pos": 26,
+        "metric": 0.6401,
+        "brier": 0.2272
+      },
+      {
+        "bin": "0.3-0.5",
+        "n": 186,
+        "n_pos": 78,
+        "metric": 0.7088,
+        "brier": 0.2162
+      },
+      {
+        "bin": "0.5-0.7",
+        "n": 166,
+        "n_pos": 29,
+        "metric": 0.739,
+        "brier": 0.1748
+      },
+      {
+        "bin": ">=0.7",
+        "n": 98,
+        "n_pos": 26,
+        "metric": 0.5593,
+        "brier": 0.2062
+      }
+    ],
+    "dilirank2_liver_trio_by_tan": [
+      {
+        "bin": "<0.3",
+        "n": 20,
+        "n_pos": 4,
+        "metric": 0.9219,
+        "brier": 0.3694
+      },
+      {
+        "bin": "0.3-0.5",
+        "n": 88,
+        "n_pos": 28,
+        "metric": 0.6827,
+        "brier": 0.2761
+      },
+      {
+        "bin": "0.5-0.7",
+        "n": 52,
+        "n_pos": 18,
+        "metric": 0.6046,
+        "brier": 0.2514
+      },
+      {
+        "bin": ">=0.7",
+        "n": 19,
+        "n_pos": 7,
+        "metric": 0.6786,
+        "brier": 0.2349
+      }
+    ],
+    "dilirank2_ppbr_by_tan": [
+      {
+        "bin": "<0.3",
+        "n": 20,
+        "n_pos": 4,
+        "metric": 0.9375,
+        "brier": 0.5706
+      },
+      {
+        "bin": "0.3-0.5",
+        "n": 88,
+        "n_pos": 28,
+        "metric": 0.7304,
+        "brier": 0.448
+      },
+      {
+        "bin": "0.5-0.7",
+        "n": 52,
+        "n_pos": 18,
+        "metric": 0.6258,
+        "brier": 0.4004
+      },
+      {
+        "bin": ">=0.7",
+        "n": 19,
+        "n_pos": 7,
+        "metric": 0.6667,
+        "brier": 0.3945
+      }
+    ]
+  }
+}

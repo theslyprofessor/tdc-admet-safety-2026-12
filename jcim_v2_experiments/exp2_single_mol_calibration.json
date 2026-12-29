@@ -1,0 +1,1322 @@
+{
+  "cyp2c9i": {
+    "tdc_name": "CYP2C9_Veith",
+    "primary_metric": "auprc",
+    "n": 9673,
+    "locked_blend_mode": "prob",
+    "modes": {
+      "batch_rank": {
+        "auroc": 0.90708,
+        "auprc": 0.82415,
+        "brier": 0.14988,
+        "ece_10bin": 0.16169,
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "n": 516,
+            "mean_pred": 0.0703,
+            "frac_pos": 0.0078
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "n": 1199,
+            "mean_pred": 0.1502,
+            "frac_pos": 0.0117
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "n": 1228,
+            "mean_pred": 0.2481,
+            "frac_pos": 0.0415
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "n": 1067,
+            "mean_pred": 0.348,
+            "frac_pos": 0.0694
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "n": 984,
+            "mean_pred": 0.4496,
+            "frac_pos": 0.1535
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "n": 889,
+            "mean_pred": 0.5513,
+            "frac_pos": 0.2823
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "n": 903,
+            "mean_pred": 0.6503,
+            "frac_pos": 0.4795
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "n": 998,
+            "mean_pred": 0.7499,
+            "frac_pos": 0.6834
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "n": 1056,
+            "mean_pred": 0.8488,
+            "frac_pos": 0.8002
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "n": 833,
+            "mean_pred": 0.9392,
+            "frac_pos": 0.9244
+          }
+        ]
+      },
+      "batch_zlogit": {
+        "auroc": 0.90705,
+        "auprc": 0.82333
+      },
+      "single_mol_oof_zlogit": {
+        "auroc": 0.90699,
+        "auprc": 0.82375
+      },
+      "single_mol_prob_mean": {
+        "auroc": 0.907,
+        "auprc": 0.82416,
+        "brier": 0.11599,
+        "ece_10bin": 0.04205,
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "n": 2614,
+            "mean_pred": 0.0717,
+            "frac_pos": 0.0184
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "n": 2009,
+            "mean_pred": 0.1402,
+            "frac_pos": 0.0881
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "n": 849,
+            "mean_pred": 0.2452,
+            "frac_pos": 0.2085
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "n": 584,
+            "mean_pred": 0.3489,
+            "frac_pos": 0.3682
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "n": 521,
+            "mean_pred": 0.45,
+            "frac_pos": 0.4779
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "n": 511,
+            "mean_pred": 0.5506,
+            "frac_pos": 0.6106
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "n": 609,
+            "mean_pred": 0.6509,
+            "frac_pos": 0.6732
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "n": 762,
+            "mean_pred": 0.7528,
+            "frac_pos": 0.7861
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "n": 945,
+            "mean_pred": 0.852,
+            "frac_pos": 0.8794
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "n": 269,
+            "mean_pred": 0.9171,
+            "frac_pos": 0.9554
+          }
+        ]
+      },
+      "single_mol_oof_zlogit_platt": {
+        "auroc": 0.90696,
+        "auprc": 0.82372,
+        "brier": 0.1143,
+        "ece_10bin": 0.01514,
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "n": 3912,
+            "mean_pred": 0.0428,
+            "frac_pos": 0.034
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "n": 1143,
+            "mean_pred": 0.1434,
+            "frac_pos": 0.1417
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "n": 618,
+            "mean_pred": 0.2455,
+            "frac_pos": 0.2864
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "n": 470,
+            "mean_pred": 0.3484,
+            "frac_pos": 0.3766
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "n": 387,
+            "mean_pred": 0.4481,
+            "frac_pos": 0.4884
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "n": 432,
+            "mean_pred": 0.5492,
+            "frac_pos": 0.5741
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "n": 479,
+            "mean_pred": 0.6506,
+            "frac_pos": 0.6618
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "n": 619,
+            "mean_pred": 0.7524,
+            "frac_pos": 0.7577
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "n": 842,
+            "mean_pred": 0.8527,
+            "frac_pos": 0.8147
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "n": 771,
+            "mean_pred": 0.9362,
+            "frac_pos": 0.93
+          }
+        ]
+      }
+    },
+    "delong_batch_rank_vs_single_platt": {
+      "auc1": 0.90708,
+      "auc2": 0.90696,
+      "diff": 0.00012,
+      "z": 0.373,
+      "p_two_sided": 0.7088450891645914
+    },
+    "delong_batch_zlogit_vs_single_platt": {
+      "auc1": 0.90705,
+      "auc2": 0.90696,
+      "diff": 0.0001,
+      "z": 0.371,
+      "p_two_sided": 0.710820273915466
+    }
+  },
+  "cyp2d6i": {
+    "tdc_name": "CYP2D6_Veith",
+    "primary_metric": "auprc",
+    "n": 10504,
+    "locked_blend_mode": "zlogit",
+    "modes": {
+      "batch_rank": {
+        "auroc": 0.89115,
+        "auprc": 0.74725,
+        "brier": 0.20072,
+        "ece_10bin": 0.30308,
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "n": 355,
+            "mean_pred": 0.0713,
+            "frac_pos": 0.0056
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "n": 1191,
+            "mean_pred": 0.1525,
+            "frac_pos": 0.0176
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "n": 1331,
+            "mean_pred": 0.2495,
+            "frac_pos": 0.0233
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "n": 1359,
+            "mean_pred": 0.3503,
+            "frac_pos": 0.0478
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "n": 1285,
+            "mean_pred": 0.4485,
+            "frac_pos": 0.063
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "n": 1222,
+            "mean_pred": 0.5471,
+            "frac_pos": 0.0917
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "n": 996,
+            "mean_pred": 0.6483,
+            "frac_pos": 0.1817
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "n": 905,
+            "mean_pred": 0.7486,
+            "frac_pos": 0.2773
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "n": 925,
+            "mean_pred": 0.8492,
+            "frac_pos": 0.5492
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "n": 935,
+            "mean_pred": 0.9474,
+            "frac_pos": 0.8759
+          }
+        ]
+      },
+      "batch_zlogit": {
+        "auroc": 0.89194,
+        "auprc": 0.74752
+      },
+      "single_mol_oof_zlogit": {
+        "auroc": 0.89224,
+        "auprc": 0.74834
+      },
+      "single_mol_prob_mean": {
+        "auroc": 0.89116,
+        "auprc": 0.74653,
+        "brier": 0.09157,
+        "ece_10bin": 0.04898,
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "n": 4138,
+            "mean_pred": 0.0695,
+            "frac_pos": 0.0251
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "n": 3124,
+            "mean_pred": 0.138,
+            "frac_pos": 0.0912
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "n": 1004,
+            "mean_pred": 0.2436,
+            "frac_pos": 0.258
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "n": 535,
+            "mean_pred": 0.3447,
+            "frac_pos": 0.2916
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "n": 382,
+            "mean_pred": 0.4507,
+            "frac_pos": 0.5183
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "n": 317,
+            "mean_pred": 0.5481,
+            "frac_pos": 0.6215
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "n": 288,
+            "mean_pred": 0.6499,
+            "frac_pos": 0.7674
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "n": 282,
+            "mean_pred": 0.7503,
+            "frac_pos": 0.8369
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "n": 294,
+            "mean_pred": 0.8511,
+            "frac_pos": 0.9422
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "n": 140,
+            "mean_pred": 0.9305,
+            "frac_pos": 0.9857
+          }
+        ]
+      },
+      "single_mol_oof_zlogit_platt": {
+        "auroc": 0.89187,
+        "auprc": 0.7475,
+        "brier": 0.08874,
+        "ece_10bin": 0.00753,
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "n": 6097,
+            "mean_pred": 0.0415,
+            "frac_pos": 0.0389
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "n": 1582,
+            "mean_pred": 0.1408,
+            "frac_pos": 0.1498
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "n": 649,
+            "mean_pred": 0.2445,
+            "frac_pos": 0.2712
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "n": 410,
+            "mean_pred": 0.348,
+            "frac_pos": 0.3244
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "n": 263,
+            "mean_pred": 0.451,
+            "frac_pos": 0.4297
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "n": 244,
+            "mean_pred": 0.5515,
+            "frac_pos": 0.582
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "n": 255,
+            "mean_pred": 0.651,
+            "frac_pos": 0.6392
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "n": 251,
+            "mean_pred": 0.7552,
+            "frac_pos": 0.7371
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "n": 302,
+            "mean_pred": 0.8514,
+            "frac_pos": 0.851
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "n": 451,
+            "mean_pred": 0.951,
+            "frac_pos": 0.949
+          }
+        ]
+      }
+    },
+    "delong_batch_rank_vs_single_platt": {
+      "auc1": 0.89115,
+      "auc2": 0.89187,
+      "diff": -0.00072,
+      "z": -1.671,
+      "p_two_sided": 0.09463203320234852
+    },
+    "delong_batch_zlogit_vs_single_platt": {
+      "auc1": 0.89194,
+      "auc2": 0.89187,
+      "diff": 7e-05,
+      "z": 0.397,
+      "p_two_sided": 0.6913165516559625
+    }
+  },
+  "cyp3a4i": {
+    "tdc_name": "CYP3A4_Veith",
+    "primary_metric": "auprc",
+    "n": 9861,
+    "locked_blend_mode": "rank",
+    "modes": {
+      "batch_rank": {
+        "auroc": 0.91517,
+        "auprc": 0.87825,
+        "brier": 0.13354,
+        "ece_10bin": 0.11209,
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "n": 722,
+            "mean_pred": 0.0651,
+            "frac_pos": 0.0042
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "n": 1155,
+            "mean_pred": 0.1512,
+            "frac_pos": 0.0147
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "n": 1079,
+            "mean_pred": 0.251,
+            "frac_pos": 0.0454
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "n": 1027,
+            "mean_pred": 0.3499,
+            "frac_pos": 0.1217
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "n": 1004,
+            "mean_pred": 0.4515,
+            "frac_pos": 0.2629
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "n": 967,
+            "mean_pred": 0.5501,
+            "frac_pos": 0.424
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "n": 981,
+            "mean_pred": 0.6494,
+            "frac_pos": 0.6126
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "n": 1094,
+            "mean_pred": 0.7502,
+            "frac_pos": 0.7852
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "n": 960,
+            "mean_pred": 0.8499,
+            "frac_pos": 0.8927
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "n": 872,
+            "mean_pred": 0.9429,
+            "frac_pos": 0.9667
+          }
+        ]
+      },
+      "batch_zlogit": {
+        "auroc": 0.91561,
+        "auprc": 0.87875
+      },
+      "single_mol_oof_zlogit": {
+        "auroc": 0.91738,
+        "auprc": 0.88177
+      },
+      "single_mol_prob_mean": {
+        "auroc": 0.91711,
+        "auprc": 0.88146,
+        "brier": 0.11881,
+        "ece_10bin": 0.06246,
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "n": 1510,
+            "mean_pred": 0.0695,
+            "frac_pos": 0.0086
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "n": 1878,
+            "mean_pred": 0.1452,
+            "frac_pos": 0.0479
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "n": 1049,
+            "mean_pred": 0.2456,
+            "frac_pos": 0.1668
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "n": 834,
+            "mean_pred": 0.3494,
+            "frac_pos": 0.3465
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "n": 681,
+            "mean_pred": 0.4497,
+            "frac_pos": 0.4449
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "n": 707,
+            "mean_pred": 0.5505,
+            "frac_pos": 0.57
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "n": 767,
+            "mean_pred": 0.651,
+            "frac_pos": 0.7288
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "n": 936,
+            "mean_pred": 0.7511,
+            "frac_pos": 0.8333
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "n": 1005,
+            "mean_pred": 0.8519,
+            "frac_pos": 0.9254
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "n": 494,
+            "mean_pred": 0.9256,
+            "frac_pos": 0.9838
+          }
+        ]
+      },
+      "single_mol_oof_zlogit_platt": {
+        "auroc": 0.91733,
+        "auprc": 0.88165,
+        "brier": 0.11381,
+        "ece_10bin": 0.01139,
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "n": 3225,
+            "mean_pred": 0.0353,
+            "frac_pos": 0.0276
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "n": 1032,
+            "mean_pred": 0.144,
+            "frac_pos": 0.1376
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "n": 659,
+            "mean_pred": 0.2509,
+            "frac_pos": 0.2929
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "n": 531,
+            "mean_pred": 0.3453,
+            "frac_pos": 0.3898
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "n": 458,
+            "mean_pred": 0.4497,
+            "frac_pos": 0.4498
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "n": 466,
+            "mean_pred": 0.5495,
+            "frac_pos": 0.5472
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "n": 526,
+            "mean_pred": 0.6507,
+            "frac_pos": 0.6578
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "n": 622,
+            "mean_pred": 0.7519,
+            "frac_pos": 0.754
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "n": 904,
+            "mean_pred": 0.8517,
+            "frac_pos": 0.8374
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "n": 1438,
+            "mean_pred": 0.9558,
+            "frac_pos": 0.9485
+          }
+        ]
+      }
+    },
+    "delong_batch_rank_vs_single_platt": {
+      "auc1": 0.91517,
+      "auc2": 0.91733,
+      "diff": -0.00216,
+      "z": -4.516,
+      "p_two_sided": 6.2874555250275394e-06
+    },
+    "delong_batch_zlogit_vs_single_platt": {
+      "auc1": 0.91561,
+      "auc2": 0.91733,
+      "diff": -0.00173,
+      "z": -4.014,
+      "p_two_sided": 5.967709423603857e-05
+    }
+  },
+  "ames": {
+    "tdc_name": "AMES",
+    "primary_metric": "auroc",
+    "n": 5821,
+    "locked_blend_mode": "zlogit",
+    "modes": {
+      "batch_rank": {
+        "auroc": 0.87333,
+        "auprc": 0.87849,
+        "brier": 0.14751,
+        "ece_10bin": 0.06237,
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "n": 459,
+            "mean_pred": 0.0563,
+            "frac_pos": 0.0588
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "n": 697,
+            "mean_pred": 0.1522,
+            "frac_pos": 0.1047
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "n": 610,
+            "mean_pred": 0.2503,
+            "frac_pos": 0.2016
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "n": 549,
+            "mean_pred": 0.3502,
+            "frac_pos": 0.3078
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "n": 605,
+            "mean_pred": 0.4486,
+            "frac_pos": 0.4744
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "n": 542,
+            "mean_pred": 0.5498,
+            "frac_pos": 0.6661
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "n": 586,
+            "mean_pred": 0.6511,
+            "frac_pos": 0.8003
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "n": 637,
+            "mean_pred": 0.7507,
+            "frac_pos": 0.8383
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "n": 674,
+            "mean_pred": 0.8508,
+            "frac_pos": 0.9228
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "n": 462,
+            "mean_pred": 0.9386,
+            "frac_pos": 0.9502
+          }
+        ]
+      },
+      "batch_zlogit": {
+        "auroc": 0.87347,
+        "auprc": 0.87638
+      },
+      "single_mol_oof_zlogit": {
+        "auroc": 0.87888,
+        "auprc": 0.88931
+      },
+      "single_mol_prob_mean": {
+        "auroc": 0.87853,
+        "auprc": 0.88779,
+        "brier": 0.14947,
+        "ece_10bin": 0.091,
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "n": 18,
+            "mean_pred": 0.0892,
+            "frac_pos": 0.0556
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "n": 466,
+            "mean_pred": 0.1621,
+            "frac_pos": 0.0558
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "n": 993,
+            "mean_pred": 0.2476,
+            "frac_pos": 0.1319
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "n": 670,
+            "mean_pred": 0.3462,
+            "frac_pos": 0.2567
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "n": 605,
+            "mean_pred": 0.4525,
+            "frac_pos": 0.4347
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "n": 553,
+            "mean_pred": 0.5498,
+            "frac_pos": 0.6058
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "n": 631,
+            "mean_pred": 0.6526,
+            "frac_pos": 0.7274
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "n": 998,
+            "mean_pred": 0.7536,
+            "frac_pos": 0.8697
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "n": 854,
+            "mean_pred": 0.8418,
+            "frac_pos": 0.9555
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "n": 33,
+            "mean_pred": 0.9137,
+            "frac_pos": 1.0
+          }
+        ]
+      },
+      "single_mol_oof_zlogit_platt": {
+        "auroc": 0.87705,
+        "auprc": 0.88559,
+        "brier": 0.14094,
+        "ece_10bin": 0.01239,
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "n": 668,
+            "mean_pred": 0.0608,
+            "frac_pos": 0.0494
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "n": 817,
+            "mean_pred": 0.1437,
+            "frac_pos": 0.1628
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "n": 482,
+            "mean_pred": 0.2471,
+            "frac_pos": 0.2469
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "n": 381,
+            "mean_pred": 0.3488,
+            "frac_pos": 0.315
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "n": 380,
+            "mean_pred": 0.4497,
+            "frac_pos": 0.4658
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "n": 368,
+            "mean_pred": 0.5506,
+            "frac_pos": 0.5761
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "n": 338,
+            "mean_pred": 0.6518,
+            "frac_pos": 0.6716
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "n": 457,
+            "mean_pred": 0.7522,
+            "frac_pos": 0.744
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "n": 789,
+            "mean_pred": 0.8565,
+            "frac_pos": 0.8441
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "n": 1141,
+            "mean_pred": 0.9441,
+            "frac_pos": 0.9439
+          }
+        ]
+      }
+    },
+    "delong_batch_rank_vs_single_platt": {
+      "auc1": 0.87333,
+      "auc2": 0.87705,
+      "diff": -0.00372,
+      "z": -4.008,
+      "p_two_sided": 6.132819837604322e-05
+    },
+    "delong_batch_zlogit_vs_single_platt": {
+      "auc1": 0.87347,
+      "auc2": 0.87705,
+      "diff": -0.00357,
+      "z": -4.297,
+      "p_two_sided": 1.7282571687871093e-05
+    }
+  },
+  "herg_v4": {
+    "tdc_name": "hERG",
+    "primary_metric": "auroc",
+    "n": 523,
+    "locked_blend_mode": "rank",
+    "modes": {
+      "batch_rank": {
+        "auroc": 0.89011,
+        "auprc": 0.93684,
+        "brier": 0.15892,
+        "ece_10bin": 0.17953,
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "n": 41,
+            "mean_pred": 0.0565,
+            "frac_pos": 0.1463
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "n": 54,
+            "mean_pred": 0.1472,
+            "frac_pos": 0.1111
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "n": 51,
+            "mean_pred": 0.2484,
+            "frac_pos": 0.3529
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "n": 50,
+            "mean_pred": 0.3481,
+            "frac_pos": 0.62
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "n": 47,
+            "mean_pred": 0.4518,
+            "frac_pos": 0.7234
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "n": 67,
+            "mean_pred": 0.5494,
+            "frac_pos": 0.8507
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "n": 57,
+            "mean_pred": 0.652,
+            "frac_pos": 0.8772
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "n": 63,
+            "mean_pred": 0.7554,
+            "frac_pos": 0.9683
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "n": 64,
+            "mean_pred": 0.8398,
+            "frac_pos": 0.9844
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "n": 29,
+            "mean_pred": 0.935,
+            "frac_pos": 0.9655
+          }
+        ]
+      },
+      "batch_zlogit": {
+        "auroc": 0.89048,
+        "auprc": 0.93705
+      },
+      "single_mol_oof_zlogit": {
+        "auroc": 0.88572,
+        "auprc": 0.93684
+      },
+      "single_mol_prob_mean": {
+        "auroc": 0.88976,
+        "auprc": 0.9402,
+        "brier": 0.1223,
+        "ece_10bin": 0.05922,
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "n": 15,
+            "mean_pred": 0.0793,
+            "frac_pos": 0.0667
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "n": 31,
+            "mean_pred": 0.1504,
+            "frac_pos": 0.1613
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "n": 27,
+            "mean_pred": 0.2492,
+            "frac_pos": 0.1481
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "n": 31,
+            "mean_pred": 0.348,
+            "frac_pos": 0.1935
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "n": 38,
+            "mean_pred": 0.4478,
+            "frac_pos": 0.3421
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "n": 32,
+            "mean_pred": 0.5511,
+            "frac_pos": 0.4688
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "n": 42,
+            "mean_pred": 0.6635,
+            "frac_pos": 0.7381
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "n": 61,
+            "mean_pred": 0.7588,
+            "frac_pos": 0.8525
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "n": 113,
+            "mean_pred": 0.8621,
+            "frac_pos": 0.8496
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "n": 133,
+            "mean_pred": 0.9398,
+            "frac_pos": 0.985
+          }
+        ]
+      },
+      "single_mol_oof_zlogit_platt": {
+        "auroc": 0.88411,
+        "auprc": 0.93535,
+        "brier": 0.12168,
+        "ece_10bin": 0.04155,
+        "reliability": [
+          {
+            "bin_lo": 0.0,
+            "bin_hi": 0.1,
+            "n": 40,
+            "mean_pred": 0.0484,
+            "frac_pos": 0.1
+          },
+          {
+            "bin_lo": 0.1,
+            "bin_hi": 0.2,
+            "n": 29,
+            "mean_pred": 0.1497,
+            "frac_pos": 0.2414
+          },
+          {
+            "bin_lo": 0.2,
+            "bin_hi": 0.3,
+            "n": 29,
+            "mean_pred": 0.2497,
+            "frac_pos": 0.1379
+          },
+          {
+            "bin_lo": 0.3,
+            "bin_hi": 0.4,
+            "n": 27,
+            "mean_pred": 0.3603,
+            "frac_pos": 0.2963
+          },
+          {
+            "bin_lo": 0.4,
+            "bin_hi": 0.5,
+            "n": 30,
+            "mean_pred": 0.4486,
+            "frac_pos": 0.3333
+          },
+          {
+            "bin_lo": 0.5,
+            "bin_hi": 0.6,
+            "n": 20,
+            "mean_pred": 0.5513,
+            "frac_pos": 0.5
+          },
+          {
+            "bin_lo": 0.6,
+            "bin_hi": 0.7,
+            "n": 27,
+            "mean_pred": 0.662,
+            "frac_pos": 0.8148
+          },
+          {
+            "bin_lo": 0.7,
+            "bin_hi": 0.8,
+            "n": 53,
+            "mean_pred": 0.7501,
+            "frac_pos": 0.7925
+          },
+          {
+            "bin_lo": 0.8,
+            "bin_hi": 0.9,
+            "n": 79,
+            "mean_pred": 0.8574,
+            "frac_pos": 0.8608
+          },
+          {
+            "bin_lo": 0.9,
+            "bin_hi": 1.0,
+            "n": 189,
+            "mean_pred": 0.9519,
+            "frac_pos": 0.9471
+          }
+        ]
+      }
+    },
+    "delong_batch_rank_vs_single_platt": {
+      "auc1": 0.89011,
+      "auc2": 0.88411,
+      "diff": 0.006,
+      "z": 1.208,
+      "p_two_sided": 0.2268961242882478
+    },
+    "delong_batch_zlogit_vs_single_platt": {
+      "auc1": 0.89048,
+      "auc2": 0.88411,
+      "diff": 0.00637,
+      "z": 1.565,
+      "p_two_sided": 0.11765751514468527
+    }
+  }
+}
